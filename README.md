@@ -1,54 +1,224 @@
-# Modernbird
+![Modernbird](assets/modernbird-banner.png)
 
-Modernbird is an independent appearance and workflow add-on for Thunderbird and Betterbird. It offers coordinated Light and Dark themes, Ready-made and Custom palettes, message-list and reader improvements, Calendar, Tasks, Address Book and Compose styling, local avatars, optional online domain icons, optional message excerpts, conversation summaries and user-initiated quick actions.
+Modernbird is an independent, open-source add-on for Thunderbird and Betterbird. It started as a few CSS changes I made for my own use and gradually grew into a more complete set of appearance and workflow customisations.
 
-**Version:** 1.0.0 — first regular public GitHub release, based on verified 0.1.94.37.
+**Current version:** 1.0.0
 
-**Release date:** 27 December 2026 · **GitHub tag:** v1.0.0. Future releases use MAJOR.MINOR.PATCH.
+[Download](../../releases/latest) · [Changelog](CHANGELOG.md) · [Privacy Policy](PRIVACY.md) · [Report an Issue](../../issues)
 
-## Compatibility and limitations
+## Features
 
-The manifest targets Gecko 153.0 through 153.*. The 0.1.94.36 functionality has isolated Windows acceptance in Betterbird 153.9.0 and Thunderbird 153.9.0 ESR; previous Linux isolated testing covers unchanged functionality. The 0.1.94.37 decorative icon replacements have targeted static, mock and browser rendering verification, plus isolated Linux native installation and Quick Actions/settings icon smoke tests in both clients. The 1.0.0 Settings consent validation, accessibility markup and Light/Dark/forced-colours presentation have targeted browser verification using synthetic settings and permission fixtures. The preceding verified 1.0.0 build was also installed over 0.1.94.37 in isolated offline Linux Betterbird and Thunderbird 153.9.0 profiles; existing settings and grants were preserved, and the changed Settings validation and Light/Dark surfaces passed targeted native checks. The preceding 1.0.0 consent-presentation refinement was tested with the exact XPI in isolated offline Linux Betterbird and Thunderbird 153.9.0 profiles, including same-version replacement, Light/Dark saved indicators, missing-consent blocking, native revocation/regrant and collapsed/expanded privacy. Browser fixtures also verified fresh explicit acknowledgement, permission denial and rollback, keyboard interactions, narrow widths and forced colours. Native permission state was seeded only in disposable offline test profiles; the earlier real permission-grant evidence remains applicable to the unchanged permission operations. The preceding progressive Settings layout was verified with paired screenshots and measured geometry at identical browser viewports/zoom, including Light/Dark, narrow widths, keyboard and forced colours. That build passed isolated offline same-version replacement and Light/Dark progressive disclosure, notification grid sizing, consent, revocation/regrant and privacy checks in both native Linux clients. The preceding Settings information-hierarchy refinement passed targeted browser UI/consent checks and directly inspected paired OFF, awaiting approval, granted and expanded-help screenshots. Direct links to existing privacy articles replace the duplicated help. The final targeted alignment/notice refinement uses equal natural desktop row heights only for Message appearance and preview, and for Avatars & logos and New mail alerts when Online Logos is displayed off. Active or awaiting consent cards and narrow layouts remain independently sized. Fresh Windows acceptance, native forced colours, screen-reader speech and full icon-surface testing were not run. Not every 153.x version, OS, accessibility configuration or combination of extensions has been tested. Production keyboard activation of custom-notification Delete and system sleep/wake have not been established; these are untested scenarios, not confirmed defects. Cards View is recommended; Table View is supported. Native application commands and data remain under the client's control.
+### Mail interface
 
+- Coordinated Light and Dark themes across the mail interface.
+- Adjustable message card height from 70 to 105 pixels.
+- Two-row and three-row message card layouts.
+- Configurable message date and time display.
+- Sender-name-only display.
+- Account labels in Unified Folders, with short address, full address, display name or colour-only options.
+- Optional message excerpts.
+- Sender avatars with initials, local contact photos or online domain logos.
+- Customised reading pane and icon-only or icon-and-text action buttons.
 
-Conversation count buttons follow the active theme. In supported native Cards View conversation roots, a separate compact expand/collapse button beside the date uses the native thread operations. The existing count/list popup and click-to-open-latest behavior remain available. Keyboard Enter/Space and independent thread expansion/collapse passed targeted isolated Linux testing in both clients. Unsupported views and forced-colours mode retain native controls; forced-colours CSS/guard tests passed in synthetic fixtures, not in native OS high-contrast mode.
+#### Dark appearance
 
-Junk-marked Cards View messages use the same theme-aware card geometry, read/unread presentation and configured card height. Sender avatars, when enabled, show initials derived only from the native display text. The full native sender and red spam indicator remain visible and native spam commands remain functional. Junk cards do not initiate contact-photo or online-logo lookups, MIME preview reads, excerpts, Quick Actions or extension conversation controls. Native Table View and forced-colours fallback remain unchanged.
+![Dark mail interface](assets/screenshots/mail-dark.png)
 
-Messages in a native Junk-flagged folder, including server-classified messages without a native junk score, also use initials only when avatars are enabled. Modernbird does not look up or reuse company logos or local contact photos for those messages and does not show Modernbird message-list excerpts or initiate their MIME preview reads. The folder is identified by the native flag rather than its name. In supported Cards View, the original red native spam control is also visible for messages without a native junk score in a Junk-flagged folder. A verified primary click invokes the application's native Not Spam command for that message, including on server-classified messages. Native classification, account settings and movement are unchanged: if the client leaves a message in a Local Junk folder after Not Spam, Modernbird does not force it into Inbox. Outside native Junk folders, Table View and forced-colours fallback, native controls are unchanged.
+#### Light appearance
 
-## Install
+![Light mail interface](assets/screenshots/mail-light.png)
 
-1. Obtain the approved XPI and SHA256SUMS.txt from the same official GitHub release, tag v1.0.0.
-2. Verify its SHA-256, open the client’s Add-ons Manager, select Install Add-on From File, and choose the XPI.
-3. Read the permission warning. Modernbird uses a privileged Experiment API, not a sandboxed theme. It can have broad access to the mail client and profile. Back up the profile before upgrading and install only a trusted, verified build.
+### Themes and customisation
 
-The add-on identifier is unchanged, so an upgrade retains applicable preferences. GitHub XPI updates are manual; no custom update URL is present. Online Logos starts off on new installations. A previous saved provider choice is retained, but a current valid consent record, the native authorization checkpoint and all required optional permissions are needed for outgoing requests. Upgrading from 0.1.94.35 or earlier, or restarting after an unexpected termination without a valid checkpoint, requires fresh explicit confirmation. Optional MIME downloads and local contact photos start off. Missing provider or subdomain consent is identified next to the exact checkbox when saving a changed unapproved logo configuration. Other settings may still be saved while an unchanged logo selection is inactive. Active saved consent is shown by checked, disabled indicators; those indicators never count as fresh acknowledgement. Inactive Online Logos and dependent preview/excerpt controls use progressive disclosure. Before new logo approval, the single essential disclosure appears next to the acknowledgement controls; after approval, the compact saved indicators remain and the same disclosure returns to Privacy & data access. Help links open the relevant section of the existing six-section privacy panel rather than repeating explanations. Privileged-access disclosure is always visible. Pending logo configuration and consent requirements are combined into one notice. Consent covering an unsaved configuration is explicitly pending, not active; deactivation is pending until Save. Field validation, permission cleanup failures and revocation guidance remain distinct and accessible.
+Choose from **22 Light and 22 Dark themes**, or build your own theme with **35 individually customisable colour settings**.
 
-## Privacy and safety
+![Theme gallery](assets/screenshots/theme-gallery.png)
 
-Read [PRIVACY.md](PRIVACY.md). Modernbird does not collect personal data for or transmit it to its developer, and contains no telemetry, analytics, advertising or tracking. The Experiment API supports native styling, Quick Actions, notifications, conversation tools and local contact photos; the broad access warning is real. Storage and messagesRead support local preferences and optional MIME reads. Separate permissions and consent govern opt-in external logo requests. Online Logos remains optional. Google and DuckDuckGo endpoint-specific usage rights, cache/display restrictions and provider-side retention are not yet confirmed; users must not assume access is authorised simply because a URL responds. This feature does not require a third-party lookup if kept off. Logos are decorative and do not authenticate senders. Native message remote-content protections and security indicators remain independent. Modernbird does not send mail automatically. Custom notification Delete uses a verified single-message move to that account's Trash, not permanent deletion.
+Customisable colours include:
 
-## Source and reproducible build
+- **Folders and navigation:** sidebar background, folder selection, text, icons, separators and keyboard focus.
+- **Message list:** background, unread messages, hover and selection states, text and avatar colours.
+- **Reading pane:** background and header text.
+- **Calendar and Tasks:** selection colours.
+- **Shared controls:** accent colours, primary buttons, button borders, input fields, dividers and focus indicators.
+- **Application-specific buttons:** separate primary action colours for Compose, Calendar and Contacts.
+- **Notifications:** background, accent, text and action button colours.
 
-Obtain the exact preferred editable source from the official GitHub release tag **v1.0.0**, either through the tag Source code (zip/tar.gz) or the identical 23-file **Modernbird-1.0.0-Public-Source.zip**. The release assets are the XPI, public source ZIP and SHA256SUMS.txt, with the release notes. Source and binary must be made available together.
+The settings page includes live previews for Inbox, Table View, Reading Pane, Compose, Calendar, Event Editor, Tasks, Address Book and New Mail Alerts.
 
-From the extracted source/tag tree, using Python 3.10+:
+![Theme customisation and live previews](assets/screenshots/themes-customisation.png)
 
-    python3 tools/build_xpi.py --output dist/Modernbird-1.0.0.xpi
+### Sender avatars and logos
 
-On Windows PowerShell:
+- Initials generated from sender names.
+- Optional photos from local address books.
+- Optional online domain logos using Google or DuckDuckGo.
+- Configurable provider order and optional subdomain lookup.
+- Automatic initials fallback when no suitable image is available.
 
-    Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\Modernbird-1.0.0.xpi
+Online Logos and local contact photos are disabled by default. Online Logos requires explicit consent and optional permissions.
 
-The deterministic builder packages an exact list of 13 runtime files plus the unmodified licence, licensing scope and attribution notice. No npm dependencies or third-party executables are required for the build. The previous 0.1.94.37 XPI has different bytes and is not a substitute for the 1.0.0 public release. ZIP compression implementation/version can affect the full archive hash; verify distributed XPI against its published checksum and source member bytes against the tagged source independently.
+Messages in native Spam/Junk folders use initials only when avatars are enabled. Modernbird does not request or reuse online logos or local contact photos for these messages.
 
-## Contact
+Logos are decorative and do not verify sender identity.
 
-For project questions, privacy requests and private security reports, contact [dev@ylcn.uk](mailto:dev@ylcn.uk). Use the official GitHub Issues section for non-sensitive issues only. See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md) for private reporting; never post personal data, credentials or live mailbox contents publicly.
+### Conversations
 
-## Security and licensing
+- Conversation summaries and message lists.
+- Expand and collapse individual conversation threads.
+- Open the full conversation using the application's supported conversation functionality.
+- Optional inclusion of saved draft replies.
+- Theme-aware conversation controls.
 
-See [SECURITY.md](SECURITY.md), [LICENSE](LICENSE), [LICENSING.md](LICENSING.md) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Modernbird project-owned material is available under MPL-2.0 to the extent that the project holds rights. The included Public Suffix List-derived material retains its upstream MPL-2.0 notices. Third-party services, trademarks and retrieved icons are not licensed by Modernbird.
+![Conversation view](assets/screenshots/conversations.png)
 
-Modernbird is provided as is, without warranty (see MPL-2.0). Back up your profile before installation or upgrade. Modernbird is not affiliated with or endorsed by Mozilla, Thunderbird, Betterbird, Google, DuckDuckGo or brands used to describe theme inspiration.
+### Quick Actions
+
+Configurable actions appear when hovering over or focusing a supported message card:
+
+- Mark as read or unread
+- Reply
+- Reply all
+- Forward
+- Archive
+- Report as spam
+- Delete
+
+![Message card Quick Actions](assets/screenshots/quick-actions.png)
+
+In supported Cards View, messages in native Spam/Junk folders display the red spam indicator. Clicking it invokes the application's native Not Spam command.
+
+### Calendar and Tasks
+
+Coordinated styling for calendar views, date selection, event and task editors, navigation and calendar controls.
+
+![Calendar](assets/screenshots/calendar.png)
+
+### Compose and Address Book
+
+Theme-aware styling for the Compose window, message headers, toolbars, controls and Address Book.
+
+![Compose window](assets/screenshots/compose.png)
+
+### Notifications
+
+- Choice between Modernbird and native application alert appearance.
+- Theme-aware notification styling.
+- Optional message previews.
+- Optional IMAP retrieval of missing notification previews.
+- User-initiated message actions.
+
+System notifications and alert duration remain under the application's control.
+
+![New mail notifications](assets/screenshots/notifications.png)
+
+## Installation
+
+1. Open the [latest release](../../releases/latest).
+2. Download `Modernbird-1.0.0.xpi` from the Assets section.
+3. Open Thunderbird or Betterbird.
+4. Open **Add-ons and Themes**.
+5. Open the settings menu and select **Install Add-on From File**.
+6. Select the downloaded XPI file.
+7. Review the permission warning before confirming installation.
+
+Backing up your mail profile and verifying the published SHA-256 checksum before installation or upgrade is recommended.
+
+Modernbird does not include a custom automatic update service. GitHub releases are installed manually.
+
+## Settings
+
+Open **Add-ons and Themes**, find Modernbird and open its preferences.
+
+The settings page provides controls for:
+
+- Ready-made and custom themes
+- Individual colour overrides
+- Message appearance and card layouts
+- Sender avatars, contact photos and online logos
+- New mail alerts and notification previews
+- Sender names and account labels
+- Message excerpts and conversations
+- Quick Actions
+- Privacy and data access
+
+Theme and appearance settings are saved separately using **Save theme** and **Save appearance settings**.
+
+![Modernbird settings](assets/screenshots/settings.png)
+
+Cards View is recommended for the complete message-card experience. Table View is also supported, with some limitations.
+
+## Compatibility
+
+| Application | Supported version range |
+| --- | --- |
+| Thunderbird | 153.x |
+| Betterbird | 153.x |
+
+Testing has been carried out using isolated Windows and Linux profiles of both applications. Not every operating system, application build, accessibility configuration or combination of installed add-ons has been fully verified.
+
+Some features depend on native application settings, supported views and available message metadata. Unsupported views retain native controls where applicable.
+
+Spam classification and message movement remain under the application's control. The Not Spam action does not force messages into Inbox if the native application leaves them in a local Junk folder.
+
+For detailed verification history and known limitations, see the [release notes](../../releases) and [CHANGELOG.md](CHANGELOG.md).
+
+## Permissions and privacy
+
+Modernbird uses a privileged Experiment API to customise the native application interface and provide features unavailable through standard add-on APIs.
+
+**This gives Modernbird broad access to the mail application and its profile.** The full source code is available for inspection, and SHA-256 checksums are provided with each release.
+
+| Permission | Purpose |
+| --- | --- |
+| Privileged Experiment API | Native interface styling, message actions, conversations, notifications and local contact photos |
+| Storage | Store theme preferences, add-on settings and consent records locally |
+| Messages Read | Optional reading of message content for missing excerpts |
+| Sensitive data upload (optional) | Native permission required for authorised Online Logos requests |
+| Google and DuckDuckGo site access (optional) | Retrieve domain logos from the selected provider |
+
+Modernbird contains no telemetry, analytics, advertising or tracking. It does not collect personal data for or transmit it to its developer.
+
+Online Logos is disabled by default. When explicitly enabled, selected providers receive eligible domains, your IP address and request timing. Full email addresses, message subjects, message bodies and attachments are not sent in logo requests.
+
+Provider-side retention and endpoint-specific usage rights have not been confirmed. See the full privacy policy for details.
+
+Optional MIME excerpt retrieval and missing-notification IMAP preview retrieval are disabled by default. Enabling these features can result in additional reads from your own mail server.
+
+Native mail security and remote-content settings remain separate from Modernbird's optional logo functionality.
+
+Read the full [Privacy Policy](PRIVACY.md) and [Security Policy](SECURITY.md) for further information.
+
+## Source code and build
+
+The editable source code is available in the `source/` directory. The corresponding source package for each released XPI is available from the same GitHub release.
+
+To build Modernbird locally, use Python 3.10 or later:
+
+```sh
+python3 tools/build_xpi.py --output dist/Modernbird-1.0.0.xpi
+```
+
+No npm dependencies or external build tools are required.
+
+The distributed XPI can be verified against `SHA256SUMS.txt` provided with the release. ZIP compression implementations may affect the resulting archive checksum.
+
+## Feedback
+
+Bug reports and suggestions are welcome through [GitHub Issues](../../issues).
+
+When reporting a problem, include the Modernbird version, Thunderbird or Betterbird version, operating system and steps to reproduce it.
+
+For privacy or security concerns, contact dev (at) ylcn.uk privately.
+
+Please do not include real email addresses, credentials, personal information or private mailbox contents in public issues.
+
+## License
+
+Modernbird's original project material is licensed under the Mozilla Public License 2.0 (MPL-2.0), subject to third-party licensing and attribution requirements.
+
+- [License](LICENSE)
+- [Licensing information](LICENSING.md)
+- [Third-party notices](THIRD-PARTY-NOTICES.md)
+
+Modernbird is an independent project and is not affiliated with or endorsed by Mozilla, Thunderbird, Betterbird or the companies whose services or visual styles are referenced.
