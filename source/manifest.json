@@ -1,0 +1,51 @@
+{
+  "manifest_version": 2,
+  "name": "Modernbird",
+  "version": "1.0.0",
+  "icons": { "48": "modernbird.svg", "96": "modernbird.svg" },
+  "description": "Experimental mail appearance, optional native MIME excerpts, local photos and opt-in online domain icons.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "modern-mail@y26.local",
+      "strict_min_version": "153.0",
+      "strict_max_version": "153.*"
+    }
+  },
+  "permissions": [
+    "storage",
+    "messagesRead"
+  ],
+  "background": {
+    "scripts": [
+      "mime.js",
+      "logos.js",
+      "background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "experiment_apis": {
+    "modernMail": {
+      "schema": "schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "modernMail"
+          ]
+        ],
+        "script": "experiment.js"
+      }
+    }
+  },
+  "content_security_policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src https://icons.duckduckgo.com https://t0.gstatic.com; object-src 'none'; base-uri 'none'",
+  "optional_permissions": [
+    "https://icons.duckduckgo.com/*",
+    "https://t0.gstatic.com/*",
+    "sensitiveDataUpload"
+  ]
+}

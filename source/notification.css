@@ -1,0 +1,868 @@
+/* Only the application-owned new-mail alert. Native animation and controls remain intact. */
+@-moz-document url("chrome://messenger/content/newmailalert.xhtml") {
+  #newMailAlertNotification :is(.y26-alert-heading,.y26-alert-account,.y26-alert-dot,.y26-alert-actions,.y26-alert-cached-preview) { display: none; }
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root#newMailAlertNotification[data-y26-alert="custom"] {
+      color-scheme: light dark;
+      /* Leave the pixels outside the rounded card transparent from the first paint. */
+      appearance: none !important;
+      background: transparent !important;
+      border-radius: 9px !important;
+      overflow: hidden !important;
+      --y26-alert-message-gap: 4px;
+      --y26-alert-divider-gap: 8px;
+      --y26-alert-surface: light-dark(var(--y26-light-reader, #f6f5fa), var(--y26-dark-reader, #19181f));
+      --y26-alert-base-text: light-dark(var(--y26-light-primaryText, #252330), var(--y26-dark-primaryText, #f1eef6));
+      --y26-alert-text: var(--y26-alert-base-text);
+      --y26-alert-muted: light-dark(var(--y26-light-secondaryText, #615d70), var(--y26-dark-secondaryText, #c1bbd0));
+      --y26-alert-accent: light-dark(var(--y26-light-action, var(--y26-alert-legacy-accent, #55558d)),
+        var(--y26-dark-action, var(--y26-alert-legacy-accent, #55558d)));
+      --y26-alert-button: light-dark(var(--y26-light-action,var(--y26-alert-legacy-accent,#55558d)),var(--y26-dark-action,var(--y26-alert-legacy-accent,#55558d)));
+      --y26-alert-button-text: light-dark(var(--y26-light-notification-buttonText,#fff),var(--y26-dark-notification-buttonText,#fff));
+      --y26-alert-chip: light-dark(var(--y26-light-sidebarSelected, #e9e5f5), var(--y26-dark-sidebarSelected, #343044));
+      --y26-alert-chip-text: light-dark(var(--y26-light-sidebarSelectedText, #302954), var(--y26-dark-sidebarSelectedText, #eee8f9));
+      --y26-alert-line: light-dark(var(--y26-light-controlBorder, #d5d1df), var(--y26-dark-controlBorder, #514c60));
+    }
+    @media (prefers-color-scheme: light) {
+      :root#newMailAlertNotification[data-y26-alert="custom"]:is([data-y26-alert-legacy-accent="lavender"]:where(:not([data-y26-light-classic-accent])),[data-y26-light-classic-accent="lavender"]) {
+      --y26-alert-legacy-accent: #605a75;
+    }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root#newMailAlertNotification[data-y26-alert="custom"]:is([data-y26-alert-legacy-accent="lavender"]:where(:not([data-y26-dark-classic-accent])),[data-y26-dark-classic-accent="lavender"]) {
+      --y26-alert-legacy-accent: #605a75;
+    }
+    }
+    :root#newMailAlertNotification[data-y26-alert="custom"] > body {
+      background: transparent !important;
+    }
+    /* Native application sheets also style these nodes. Override appearance only. */
+    #newMailAlertNotification[data-y26-alert="custom"] #alertContainer {
+      box-sizing: border-box !important;
+      position: relative !important;
+      inline-size: 400px !important;
+      min-inline-size: 0 !important;
+      display: block !important;
+      padding: 12px !important;
+      font: 400 13px/18px system-ui, sans-serif !important;
+      border: 0 !important;
+      border-block-start: 6px solid var(--y26-alert-accent) !important;
+      border-radius: 9px !important;
+      background: var(--y26-alert-surface) !important;
+      color: var(--y26-alert-text) !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] #alertImageBox,
+    #newMailAlertNotification[data-y26-alert="custom"] #alertImage,
+    #newMailAlertNotification[data-y26-alert="custom"] #alertSeparator {
+      display: none !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] #alertTextBox {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 4px !important;
+      min-inline-size: 0 !important;
+      padding: 0 !important;
+      contain: none !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] #folderSummaryInfo {
+      order: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      min-inline-size: 0 !important;
+      gap: var(--y26-alert-divider-gap) !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .folderSummaryMessage,
+    #newMailAlertNotification[data-y26-alert="custom"] .folderSummary-message-row {
+      min-inline-size: 0 !important;
+      max-inline-size: 100% !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .folderSummary-message-row {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: var(--y26-alert-message-gap) !important;
+      padding: 0 !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] :is(.folderSummary-sender, .folderSummary-subject, .folderSummary-previewText) {
+      margin: 0 !important;
+      padding: 0 !important;
+      min-inline-size: 0 !important;
+      text-align: start !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .folderSummary-sender {
+      order: -1 !important;
+      inline-size: auto !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      color: var(--y26-alert-muted) !important;
+      font: 650 14px/19px system-ui, sans-serif !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .folderSummary-sender:is(:not([value]), [value=""]),
+    #newMailAlertNotification[data-y26-alert="custom"] .folderSummary-subject:empty,
+    #newMailAlertNotification[data-y26-alert="custom"] .folderSummary-previewText:empty {
+      display: none !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .folderSummary-subject {
+      inline-size: auto !important;
+      color: var(--y26-alert-text) !important;
+      font: 650 14px/19px system-ui, sans-serif !important;
+      overflow-wrap: anywhere !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] :is(.folderSummary-previewText,.y26-alert-cached-preview):not(:empty) {
+      display: block !important;
+      line-height: 1.35 !important;
+      max-block-size: 2.7em !important;
+      white-space: normal !important;
+      overflow: hidden !important;
+      color: var(--y26-alert-muted) !important;
+      font-size: 13px !important;
+      margin-block-start: var(--y26-alert-message-gap) !important;
+      overflow-wrap: anywhere !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"][data-y26-alert-heading="true"] #alertTextBox > #folderSummaryInfo { padding-block-start: 8px !important; }
+    #newMailAlertNotification[data-y26-alert="custom"] .folderSummaryMessage:hover .folderSummary-subject {
+      text-decoration: underline !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] #alertTitle {
+      box-sizing: border-box !important;
+      padding: 5px 0 0 !important;
+      border-block-start: 1px solid var(--y26-alert-line) !important;
+      background: none !important;
+      color: var(--y26-alert-muted) !important;
+      font-size: 0.79em !important;
+      font-weight: normal !important;
+      line-height: 1.2 !important;
+      overflow-wrap: anywhere !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] #closeButton {
+      position: absolute !important;
+      inset-block-start: 9px !important;
+      inset-inline-end: 9px !important;
+      min-inline-size: 24px;
+      min-block-size: 24px;
+      color: var(--y26-alert-muted) !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] #closeButton > .toolbarbutton-icon {
+      scale: 0.7;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .y26-alert-heading {
+      order: -1 !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      min-inline-size: 0 !important;
+      padding-inline-end: 24px !important;
+      line-height: 22px !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .y26-alert-icon {
+      display: block;
+      align-self: center;
+      translate: 0 1px;
+      flex: 0 0 24px;
+      inline-size: 24px;
+      block-size: 24px;
+      fill: none;
+      stroke: var(--y26-alert-accent);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .y26-alert-heading-label {
+      flex: 0 0 auto !important;
+      color: var(--y26-alert-text) !important;
+      font: 650 16px/22px system-ui, sans-serif !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .y26-alert-account:not(:empty) {
+      display: block !important;
+      min-inline-size: 0 !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+      color: var(--y26-alert-muted) !important;
+      font: 400 13px/20px system-ui, sans-serif !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .y26-alert-dot:not([hidden]) {
+      display: block !important;
+      flex: 0 0 auto;
+      color: var(--y26-alert-muted);
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .y26-alert-actions {
+      order: 1;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: flex-end !important;
+      gap: 6px !important;
+      margin-block-start: 8px !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .y26-alert-action {
+      appearance: none !important;
+      box-sizing: border-box !important;
+      margin: 0 !important;
+      min-block-size: 26px !important;
+      min-inline-size: 0 !important;
+      border: 0 !important;
+      border-radius: 5px !important;
+      background: var(--y26-alert-button) !important;
+      color: var(--y26-alert-button-text) !important;
+      font: 550 12px/18px system-ui,sans-serif !important;
+      padding: 3px 8px !important;
+      cursor: pointer !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .y26-alert-action:hover:not(:disabled) {
+      text-decoration: underline !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .y26-alert-action:active:not(:disabled) {
+      text-decoration: underline !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .y26-alert-action:focus-visible {
+      outline: 2px solid var(--y26-alert-base-text) !important;
+      outline-offset: 1px !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"] .y26-alert-action:disabled { opacity: .55 !important; cursor: default !important; }
+    #newMailAlertNotification[data-y26-alert="custom"] .y26-alert-action-status { flex: 0 0 100%; color: var(--y26-alert-base-text); }
+    #newMailAlertNotification[data-y26-alert="custom"] .y26-alert-action-status:empty { display: none; }
+    #newMailAlertNotification[data-y26-alert="custom"] #folderSummaryInfo > .folderSummaryMessage { margin-block: 0 !important; }
+    #newMailAlertNotification[data-y26-alert="custom"] #folderSummaryInfo > .folderSummaryMessage + .folderSummaryMessage {
+      border-block-start: 1px solid var(--y26-alert-line) !important;
+      padding-block-start: var(--y26-alert-divider-gap) !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"][data-y26-alert-heading="true"] #alertTitle,
+    #newMailAlertNotification[data-y26-alert="custom"][data-y26-alert-preview="off"] .folderSummary-previewText {
+      position: absolute !important;
+      inline-size: 1px !important;
+      block-size: 1px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+      overflow: hidden !important;
+      clip-path: inset(50%) !important;
+    }
+    #newMailAlertNotification[data-y26-alert="custom"][data-y26-alert-preview="off"] :is(.folderSummary-previewText,.y26-alert-cached-preview),
+    #newMailAlertNotification[data-y26-alert="custom"] .folderSummaryMessage:has(> .y26-alert-cached-preview) .folderSummary-previewText {
+      display: none !important;
+    }
+  }
+}
+
+/* Begin generated alert palette. */
+@-moz-document url("chrome://messenger/content/newmailalert.xhtml") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a0"] { --y26-light-textAccent: #55558d; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a1"] { --y26-light-textAccent: #605a75; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a2"] { --y26-light-textAccent: #245da8; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a3"] { --y26-light-textAccent: #174a8b; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a4"] { --y26-light-textAccent: #00668d; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a5"] { --y26-light-textAccent: #0c536a; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a6"] { --y26-light-textAccent: #11675f; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a7"] { --y26-light-textAccent: #176447; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a8"] { --y26-light-textAccent: #0c6534; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a9"] { --y26-light-textAccent: #55501a; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a10"] { --y26-light-textAccent: #526b16; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a11"] { --y26-light-textAccent: #8b5b14; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a13"] { --y26-light-textAccent: #8f4318; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a14"] { --y26-light-textAccent: #a32957; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a15"] { --y26-light-textAccent: #8e3442; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a16"] { --y26-light-textAccent: #883650; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a17"] { --y26-light-textAccent: #823b72; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a18"] { --y26-light-textAccent: #703d75; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a19"] { --y26-light-textAccent: #6040a8; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a20"] { --y26-light-textAccent: #454e99; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a21"] { --y26-light-textAccent: #345c83; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a22"] { --y26-light-textAccent: #007a91; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a23"] { --y26-light-textAccent: #3c5e2f; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a24"] { --y26-light-textAccent: #62601b; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a26"] { --y26-light-textAccent: #824b2c; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a27"] { --y26-light-textAccent: #7a3a19; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a28"] { --y26-light-textAccent: #702543; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a29"] { --y26-light-textAccent: #683f68; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a30"] { --y26-light-textAccent: #763d88; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a31"] { --y26-light-textAccent: #8a4fa8; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a32"] { --y26-light-textAccent: #153d69; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a33"] { --y26-light-textAccent: #126d79; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a37"] { --y26-light-textAccent: #9c4205; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a38"] { --y26-light-textAccent: #6a6b0b; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a39"] { --y26-light-textAccent: #454856; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a40"] { --y26-light-textAccent: #6d22c9; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="dune"] { --y26-light-controlBorder: #9A876A; --y26-light-primaryText: #3A3026; --y26-light-reader: #FFFFFB; --y26-light-secondaryText: #655646; --y26-light-sidebarSelected: #DBC6A2; --y26-light-sidebarSelectedText: #3B2F20; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="oled"] { --y26-light-controlBorder: #777777; --y26-light-primaryText: #161616; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #565656; --y26-light-sidebarSelected: #353535; --y26-light-sidebarSelectedText: #FFFFFF; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="warm"] { --y26-light-controlBorder: #9C8354; --y26-light-primaryText: #3B3020; --y26-light-reader: #FFFFFB; --y26-light-secondaryText: #68563B; --y26-light-sidebarSelected: #E5C274; --y26-light-sidebarSelectedText: #3B2B13; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="slate"] { --y26-light-controlBorder: #77889A; --y26-light-primaryText: #23313F; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #4E6071; --y26-light-sidebarSelected: #B7CADC; --y26-light-sidebarSelectedText: #25384D; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="juniper"] { --y26-light-controlBorder: #7B8A5B; --y26-light-primaryText: #303B22; --y26-light-reader: #FFFFFE; --y26-light-secondaryText: #586645; --y26-light-sidebarSelected: #B3C387; --y26-light-sidebarSelectedText: #2B3C21; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="neutral"] { --y26-light-controlBorder: #818191; --y26-light-primaryText: #252330; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #615D70; --y26-light-sidebarSelected: #E5E5F2; --y26-light-sidebarSelectedText: #252330; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="marina"] { --y26-light-controlBorder: #758C90; --y26-light-primaryText: #233B40; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #50666A; --y26-light-sidebarSelected: #35565C; --y26-light-sidebarSelectedText: #F1FAFA; --y26-light-textAccent: #256E78; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="champagne"] { --y26-light-textAccent: #735A30; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="burgundy"] { --y26-light-controlBorder: #9D7881; --y26-light-primaryText: #42282D; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #6C4D53; --y26-light-sidebarSelected: #844354; --y26-light-sidebarSelectedText: #FFF4F6; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="espresso"] { --y26-light-controlBorder: #9C826B; --y26-light-primaryText: #3B2B22; --y26-light-reader: #FFFDF9; --y26-light-secondaryText: #665345; --y26-light-sidebarSelected: #74513D; --y26-light-sidebarSelectedText: #FFF6E8; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="graphite"] { --y26-light-controlBorder: #6E737A; --y26-light-primaryText: #2A2C30; --y26-light-reader: #F4F4F4; --y26-light-secondaryText: #50545A; --y26-light-sidebarSelected: #A8AAAD; --y26-light-sidebarSelectedText: #22262B; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="lavender"] { --y26-light-controlBorder: #967DA4; --y26-light-primaryText: #382B41; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #63536C; --y26-light-sidebarSelected: #E0C7EF; --y26-light-sidebarSelectedText: #412950; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="midnight"] { --y26-light-controlBorder: #7285A9; --y26-light-primaryText: #263753; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #50617D; --y26-light-sidebarSelected: #334A82; --y26-light-sidebarSelectedText: #F7FAFF; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="mulberry"] { --y26-light-controlBorder: #9A7685; --y26-light-primaryText: #422A34; --y26-light-reader: #FFF7F9; --y26-light-secondaryText: #684854; --y26-light-sidebarSelected: #DB9BB5; --y26-light-sidebarSelectedText: #462536; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="tidepool"] { --y26-light-controlBorder: #668B82; --y26-light-primaryText: #203D3A; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #476661; --y26-light-sidebarSelected: #99CFC6; --y26-light-sidebarSelectedText: #173B35; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="atelier"] { --y26-light-controlBorder: #8C7965; --y26-light-primaryText: #342B25; --y26-light-reader: #FFFFFC; --y26-light-secondaryText: #65574C; --y26-light-sidebarSelected: #615042; --y26-light-sidebarSelectedText: #FFF8EE; --y26-light-textAccent: #8B552D; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="dusty-rose"] { --y26-light-textAccent: #82526D; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="muted-sage"] { --y26-light-textAccent: #47634B; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="evergreen"] { --y26-light-controlBorder: #6D8F77; --y26-light-primaryText: #233B2A; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #4D6651; --y26-light-sidebarSelected: #37664B; --y26-light-sidebarSelectedText: #F6FBF6; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="bordeaux"] { --y26-light-controlBorder: #997C7A; --y26-light-primaryText: #402927; --y26-light-reader: #FFFDFC; --y26-light-secondaryText: #6A514B; --y26-light-sidebarSelected: #654549; --y26-light-sidebarSelectedText: #FFF4F1; --y26-light-textAccent: #91454A; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="nocturne"] { --y26-light-controlBorder: #7C809D; --y26-light-primaryText: #282A40; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #565871; --y26-light-sidebarSelected: #40456B; --y26-light-sidebarSelectedText: #FBF9FF; --y26-light-textAccent: #59499D; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="rosewood"] { --y26-light-controlBorder: #967E8C; --y26-light-primaryText: #392C36; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #685661; --y26-light-sidebarSelected: #624659; --y26-light-sidebarSelectedText: #FFF4FA; --y26-light-textAccent: #854364; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="tuta"] { --y26-light-controlBorder: #927D79; --y26-light-primaryText: #332B2A; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #625453; --y26-light-sidebarSelected: #EEE0E0; --y26-light-sidebarSelectedText: #632E38; --y26-light-textAccent: #843C49; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="zoho"] { --y26-light-controlBorder: #7787A1; --y26-light-primaryText: #253041; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #536174; --y26-light-sidebarSelected: #3E414A; --y26-light-sidebarSelectedText: #F1F6FF; --y26-light-textAccent: #285DBB; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="muted-peach"] { --y26-light-textAccent: #875237; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="terracotta"] { --y26-light-controlBorder: #9C705C; --y26-light-primaryText: #432C23; --y26-light-reader: #FFFBF8; --y26-light-secondaryText: #684A3B; --y26-light-sidebarSelected: #D9A387; --y26-light-sidebarSelectedText: #42281E; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="evergreen"] { --y26-light-controlBorder: #768B78; --y26-light-primaryText: #26392C; --y26-light-reader: #FFFFFD; --y26-light-secondaryText: #556658; --y26-light-sidebarSelected: #445D4A; --y26-light-sidebarSelectedText: #F2F7EE; --y26-light-textAccent: #2E6746; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="apple"] { --y26-light-controlBorder: #78818F; --y26-light-primaryText: #232730; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #555C68; --y26-light-sidebarSelected: #D5E3F6; --y26-light-sidebarSelectedText: #233B5A; --y26-light-textAccent: #155DA8; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="gmail"] { --y26-light-controlBorder: #738296; --y26-light-primaryText: #243141; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #515E6F; --y26-light-sidebarSelected: #D4E4FC; --y26-light-sidebarSelectedText: #20354C; --y26-light-textAccent: #245DA8; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="spark"] { --y26-light-controlBorder: #738398; --y26-light-primaryText: #262D36; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #56616F; --y26-light-sidebarSelected: #1169B3; --y26-light-sidebarSelectedText: #FFFFFF; --y26-light-textAccent: #2065A5; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="yahoo"] { --y26-light-controlBorder: #827890; --y26-light-primaryText: #252331; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #5B5668; --y26-light-sidebarSelected: #E6DAFA; --y26-light-sidebarSelectedText: #472C74; --y26-light-textAccent: #7025BB; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="proton"] { --y26-light-controlBorder: #767A8C; --y26-light-primaryText: #262838; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #565A6A; --y26-light-sidebarSelected: #2A1E59; --y26-light-sidebarSelectedText: #FFFFFF; --y26-light-textAccent: #6244CB; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="dusty-crimson"] { --y26-light-textAccent: #894843; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="clay-studio"] { --y26-light-controlBorder: #9C705E; --y26-light-primaryText: #42291F; --y26-light-reader: #FFFAF6; --y26-light-secondaryText: #67493B; --y26-light-sidebarSelected: #DFC5B1; --y26-light-sidebarSelectedText: #42291F; --y26-light-textAccent: #924625; }
+  :root[data-y26-light-kind="signature"][data-y26-light-preset="sunlit-yellow"] { --y26-light-controlBorder: #837B67; --y26-light-primaryText: #28251C; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #625D4F; --y26-light-sidebarSelected: #EEE5C6; --y26-light-sidebarSelectedText: #30291C; --y26-light-textAccent: #765A12; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="nordic-mist"] { --y26-light-controlBorder: #718794; --y26-light-primaryText: #26353F; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #50636E; --y26-light-sidebarSelected: #D0DFE4; --y26-light-sidebarSelectedText: #243C49; --y26-light-textAccent: #376F87; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="outlook"] { --y26-light-controlBorder: #768397; --y26-light-primaryText: #242B34; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #526171; --y26-light-sidebarSelected: #DCEAF8; --y26-light-sidebarSelectedText: #20364D; --y26-light-textAccent: #205EAA; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="emclient"] { --y26-light-controlBorder: #798597; --y26-light-primaryText: #282828; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #6B6B6B; --y26-light-sidebarSelected: #EBEBEB; --y26-light-sidebarSelectedText: #282828; --y26-light-textAccent: #245DA8; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="fastmail"] { --y26-light-controlBorder: #8D9194; --y26-light-primaryText: #202428; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #58636B; --y26-light-sidebarSelected: #E9ECEE; --y26-light-sidebarSelectedText: #27313C; --y26-light-textAccent: #176BAD; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="graphite-silk"] { --y26-light-controlBorder: #7C848D; --y26-light-primaryText: #292D32; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #5A6067; --y26-light-sidebarSelected: #565D65; --y26-light-sidebarSelectedText: #FFFFFF; --y26-light-textAccent: #424C56; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="obsidian-gold"] { --y26-light-controlBorder: #817C6C; --y26-light-primaryText: #292824; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #5E5A51; --y26-light-sidebarSelected: #494438; --y26-light-sidebarSelectedText: #F9F2E2; --y26-light-textAccent: #7C5B1E; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="infomaniak"] { --y26-light-controlBorder: #7A8394; --y26-light-primaryText: #262A34; --y26-light-reader: #FFFFFF; --y26-light-secondaryText: #575F6D; --y26-light-sidebarSelected: #41445A; --y26-light-sidebarSelectedText: #F1F2F5; --y26-light-textAccent: #A91F55; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="juniper"][data-y26-light-accent="a22"] { --y26-light-textAccent: #303B22; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="burgundy"][data-y26-light-accent="a22"] { --y26-light-textAccent: #42282D; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="espresso"][data-y26-light-accent="a22"] { --y26-light-textAccent: #3B2B22; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="graphite"][data-y26-light-accent="a22"] { --y26-light-textAccent: #2A2C30; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="mulberry"][data-y26-light-accent="a22"] { --y26-light-textAccent: #422A34; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="terracotta"][data-y26-light-accent="a22"] { --y26-light-textAccent: #432C23; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a0"] { --y26-dark-textAccent: #9696d0; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a1"] { --y26-dark-textAccent: #a49ab9; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a2"] { --y26-dark-textAccent: #83b8ff; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a3"] { --y26-dark-textAccent: #5a96d5; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a4"] { --y26-dark-textAccent: #bce5f0; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a5"] { --y26-dark-textAccent: #5bb8df; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a6"] { --y26-dark-textAccent: #64c9ac; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a7"] { --y26-dark-textAccent: #68c89b; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a8"] { --y26-dark-textAccent: #67db71; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a9"] { --y26-dark-textAccent: #c6b35b; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a10"] { --y26-dark-textAccent: #c3df70; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a11"] { --y26-dark-textAccent: #f0c05d; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a13"] { --y26-dark-textAccent: #f29a66; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a14"] { --y26-dark-textAccent: #f58abb; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a15"] { --y26-dark-textAccent: #f28b98; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a16"] { --y26-dark-textAccent: #e88baa; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a17"] { --y26-dark-textAccent: #e99bcf; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a18"] { --y26-dark-textAccent: #d3a0e8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a19"] { --y26-dark-textAccent: #b6a2f2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a20"] { --y26-dark-textAccent: #a7b1ff; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a21"] { --y26-dark-textAccent: #91b8d8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a22"] { --y26-dark-textAccent: #65e0e8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a23"] { --y26-dark-textAccent: #89c86c; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a24"] { --y26-dark-textAccent: #d4d06c; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a26"] { --y26-dark-textAccent: #dfa878; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a27"] { --y26-dark-textAccent: #ce6f31; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a28"] { --y26-dark-textAccent: #cc5d86; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a29"] { --y26-dark-textAccent: #cf9fcb; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a30"] { --y26-dark-textAccent: #f078cf; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a31"] { --y26-dark-textAccent: #eab9f2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a32"] { --y26-dark-textAccent: #75a5d6; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a33"] { --y26-dark-textAccent: #70c8d0; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a37"] { --y26-dark-textAccent: #ffb33f; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a38"] { --y26-dark-textAccent: #e3f15f; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a39"] { --y26-dark-textAccent: #b9c0d2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a40"] { --y26-dark-textAccent: #ad56f4; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="dune"] { --y26-dark-controlBorder: #A08A6E; --y26-dark-primaryText: #F6F0E8; --y26-dark-reader: #2B2116; --y26-dark-secondaryText: #D5C6B2; --y26-dark-sidebarSelected: #533D29; --y26-dark-sidebarSelectedText: #FBF3E6; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="oled"] { --y26-dark-controlBorder: #777777; --y26-dark-primaryText: #F8F8F8; --y26-dark-reader: #090909; --y26-dark-secondaryText: #BABABA; --y26-dark-sidebarSelected: #272727; --y26-dark-sidebarSelectedText: #FFFFFF; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="warm"] { --y26-dark-controlBorder: #B19D6A; --y26-dark-primaryText: #F7F2E2; --y26-dark-reader: #2B210F; --y26-dark-secondaryText: #D6C8AA; --y26-dark-sidebarSelected: #654712; --y26-dark-sidebarSelectedText: #FFF7DF; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="slate"] { --y26-dark-controlBorder: #7A90AA; --y26-dark-primaryText: #EDF1F7; --y26-dark-reader: #172230; --y26-dark-secondaryText: #B9C6D7; --y26-dark-sidebarSelected: #354B64; --y26-dark-sidebarSelectedText: #F7FAFF; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="juniper"] { --y26-dark-controlBorder: #96A678; --y26-dark-primaryText: #F3F6E8; --y26-dark-reader: #202910; --y26-dark-secondaryText: #C9D2B5; --y26-dark-sidebarSelected: #485D2B; --y26-dark-sidebarSelectedText: #F9FCEF; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="neutral"] { --y26-dark-controlBorder: #81808E; --y26-dark-primaryText: #ECEAF2; --y26-dark-reader: #18171D; --y26-dark-secondaryText: #A29FAD; --y26-dark-sidebarSelected: #303047; --y26-dark-sidebarSelectedText: #ECEAF2; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="marina"] { --y26-dark-controlBorder: #83AAA4; --y26-dark-primaryText: #EBF7F5; --y26-dark-reader: #122C2E; --y26-dark-secondaryText: #B7D4D1; --y26-dark-sidebarSelected: #286267; --y26-dark-sidebarSelectedText: #F2FBF8; --y26-dark-textAccent: #A4E0CF; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="champagne"] { --y26-dark-textAccent: #E8D6B2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="burgundy"] { --y26-dark-controlBorder: #B18B8B; --y26-dark-primaryText: #FCEDEB; --y26-dark-reader: #351A1B; --y26-dark-secondaryText: #DDC1C0; --y26-dark-sidebarSelected: #723436; --y26-dark-sidebarSelectedText: #FFF3F1; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="espresso"] { --y26-dark-controlBorder: #A1846D; --y26-dark-primaryText: #F7EFE6; --y26-dark-reader: #1F140E; --y26-dark-secondaryText: #D7C2AE; --y26-dark-sidebarSelected: #734C39; --y26-dark-sidebarSelectedText: #FFF5E9; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="graphite"] { --y26-dark-controlBorder: #96999C; --y26-dark-primaryText: #F1F1F2; --y26-dark-reader: #303030; --y26-dark-secondaryText: #C6C7C8; --y26-dark-sidebarSelected: #525557; --y26-dark-sidebarSelectedText: #F8F8F9; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="lavender"] { --y26-dark-controlBorder: #A28CAD; --y26-dark-primaryText: #F4EBF8; --y26-dark-reader: #251C30; --y26-dark-secondaryText: #CCBBD6; --y26-dark-sidebarSelected: #533960; --y26-dark-sidebarSelectedText: #F8F0FB; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="midnight"] { --y26-dark-controlBorder: #8294BF; --y26-dark-primaryText: #EEF1FD; --y26-dark-reader: #10182D; --y26-dark-secondaryText: #B5C1DF; --y26-dark-sidebarSelected: #273D75; --y26-dark-sidebarSelectedText: #F4F7FF; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="mulberry"] { --y26-dark-controlBorder: #AE8BA4; --y26-dark-primaryText: #F7ECF3; --y26-dark-reader: #30202C; --y26-dark-secondaryText: #D5BDCE; --y26-dark-sidebarSelected: #67455D; --y26-dark-sidebarSelectedText: #FFF1F9; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="tidepool"] { --y26-dark-controlBorder: #7EAAA2; --y26-dark-primaryText: #EDF9F6; --y26-dark-reader: #162E30; --y26-dark-secondaryText: #B4D0CB; --y26-dark-sidebarSelected: #2A6060; --y26-dark-sidebarSelectedText: #F3FAF8; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="atelier"] { --y26-dark-controlBorder: #987F6A; --y26-dark-primaryText: #F6EFE6; --y26-dark-reader: #2B241F; --y26-dark-secondaryText: #CDBFB0; --y26-dark-sidebarSelected: #564030; --y26-dark-sidebarSelectedText: #F9F0DE; --y26-dark-textAccent: #EBB887; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="dusty-rose"] { --y26-dark-textAccent: #E2C1D4; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="muted-sage"] { --y26-dark-textAccent: #BCD1B8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="evergreen"] { --y26-dark-controlBorder: #83A388; --y26-dark-primaryText: #EEF7EE; --y26-dark-reader: #182B1E; --y26-dark-secondaryText: #BED2BF; --y26-dark-sidebarSelected: #34583D; --y26-dark-sidebarSelectedText: #F5FBF5; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="bordeaux"] { --y26-dark-controlBorder: #AA8987; --y26-dark-primaryText: #FBECEB; --y26-dark-reader: #272120; --y26-dark-secondaryText: #D9BDBB; --y26-dark-sidebarSelected: #4E3436; --y26-dark-sidebarSelectedText: #FFF3F0; --y26-dark-textAccent: #DFAAA5; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="nocturne"] { --y26-dark-controlBorder: #8589AD; --y26-dark-primaryText: #EDECF7; --y26-dark-reader: #1B1E31; --y26-dark-secondaryText: #B9BED6; --y26-dark-sidebarSelected: #353A62; --y26-dark-sidebarSelectedText: #F7F5FF; --y26-dark-textAccent: #B6A9F4; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="rosewood"] { --y26-dark-controlBorder: #9D8192; --y26-dark-primaryText: #F5EAF0; --y26-dark-reader: #2D232A; --y26-dark-secondaryText: #CEBEC8; --y26-dark-sidebarSelected: #513747; --y26-dark-sidebarSelectedText: #FCF1F7; --y26-dark-textAccent: #E7AAC9; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="tuta"] { --y26-dark-controlBorder: #987B84; --y26-dark-primaryText: #F2E9EB; --y26-dark-reader: #241E1E; --y26-dark-secondaryText: #CDBFC3; --y26-dark-sidebarSelected: #3D2C32; --y26-dark-sidebarSelectedText: #F8EEF1; --y26-dark-textAccent: #EAA1AE; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="zoho"] { --y26-dark-controlBorder: #7A8FA9; --y26-dark-primaryText: #ECEDF4; --y26-dark-reader: #242627; --y26-dark-secondaryText: #BDCADE; --y26-dark-sidebarSelected: #33343A; --y26-dark-sidebarSelectedText: #F5F8FF; --y26-dark-textAccent: #91B8FF; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="muted-peach"] { --y26-dark-textAccent: #EDC1A8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="terracotta"] { --y26-dark-controlBorder: #B08B77; --y26-dark-primaryText: #F8EEE5; --y26-dark-reader: #3A261D; --y26-dark-secondaryText: #DEC5B4; --y26-dark-sidebarSelected: #78462F; --y26-dark-sidebarSelectedText: #FFF5EC; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="evergreen"] { --y26-dark-controlBorder: #829A85; --y26-dark-primaryText: #ECF4EC; --y26-dark-reader: #222D25; --y26-dark-secondaryText: #BBCBBC; --y26-dark-sidebarSelected: #394D3C; --y26-dark-sidebarSelectedText: #F1F8EF; --y26-dark-textAccent: #A0D2AC; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="apple"] { --y26-dark-controlBorder: #808796; --y26-dark-primaryText: #ECEEF2; --y26-dark-reader: #202124; --y26-dark-secondaryText: #B6BCC6; --y26-dark-sidebarSelected: #343C4C; --y26-dark-sidebarSelectedText: #EEF3FF; --y26-dark-textAccent: #82B7FF; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="gmail"] { --y26-dark-controlBorder: #8A8A8A; --y26-dark-primaryText: #E9E9E9; --y26-dark-reader: #181818; --y26-dark-secondaryText: #B7B7B7; --y26-dark-sidebarSelected: #585858; --y26-dark-sidebarSelectedText: #F5F5F5; --y26-dark-textAccent: #83B8FF; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="spark"] { --y26-dark-controlBorder: #84909E; --y26-dark-primaryText: #ECF0F4; --y26-dark-reader: #202328; --y26-dark-secondaryText: #B9C2CE; --y26-dark-sidebarSelected: #214D75; --y26-dark-sidebarSelectedText: #F4F8FD; --y26-dark-textAccent: #80B9F0; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="yahoo"] { --y26-dark-controlBorder: #8A799C; --y26-dark-primaryText: #F0ECF4; --y26-dark-reader: #1C1B20; --y26-dark-secondaryText: #C2BACA; --y26-dark-sidebarSelected: #382A4B; --y26-dark-sidebarSelectedText: #F2EBFC; --y26-dark-textAccent: #C6A0FF; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="proton"] { --y26-dark-controlBorder: #777385; --y26-dark-primaryText: #ECEAF2; --y26-dark-reader: #15141A; --y26-dark-secondaryText: #B2AFBE; --y26-dark-sidebarSelected: #26222C; --y26-dark-sidebarSelectedText: #F5F3FA; --y26-dark-textAccent: #9A88F8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="dusty-crimson"] { --y26-dark-textAccent: #E9B5AD; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="clay-studio"] { --y26-dark-controlBorder: #A78977; --y26-dark-primaryText: #F8EDE4; --y26-dark-reader: #352A24; --y26-dark-secondaryText: #DDC5B5; --y26-dark-sidebarSelected: #624636; --y26-dark-sidebarSelectedText: #FFF3E8; --y26-dark-textAccent: #F6B895; }
+  :root[data-y26-dark-kind="signature"][data-y26-dark-preset="sunlit-yellow"] { --y26-dark-controlBorder: #858176; --y26-dark-primaryText: #F3F1E8; --y26-dark-reader: #202020; --y26-dark-secondaryText: #C6C3B7; --y26-dark-sidebarSelected: #403B29; --y26-dark-sidebarSelectedText: #F7E9AE; --y26-dark-textAccent: #E8BD35; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="nordic-mist"] { --y26-dark-controlBorder: #8299A6; --y26-dark-primaryText: #EDF3F5; --y26-dark-reader: #222C32; --y26-dark-secondaryText: #B7C7CF; --y26-dark-sidebarSelected: #394F5C; --y26-dark-sidebarSelectedText: #F1F8FA; --y26-dark-textAccent: #98C7D5; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="outlook"] { --y26-dark-controlBorder: #818181; --y26-dark-primaryText: #F2F2F2; --y26-dark-reader: #292929; --y26-dark-secondaryText: #BFC0C3; --y26-dark-sidebarSelected: #193650; --y26-dark-sidebarSelectedText: #ECF4FF; --y26-dark-textAccent: #79B4FA; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="emclient"] { --y26-dark-controlBorder: #858D99; --y26-dark-primaryText: #F6F6F6; --y26-dark-reader: #242524; --y26-dark-secondaryText: #BDBDBD; --y26-dark-sidebarSelected: #393939; --y26-dark-sidebarSelectedText: #FFFFFF; --y26-dark-textAccent: #62ADF9; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="fastmail"] { --y26-dark-controlBorder: #646D75; --y26-dark-primaryText: #E0E3E6; --y26-dark-reader: #1E2022; --y26-dark-secondaryText: #A0A5AA; --y26-dark-sidebarSelected: #2E3236; --y26-dark-sidebarSelectedText: #EFF2F4; --y26-dark-textAccent: #78B6E1; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="graphite-silk"] { --y26-dark-controlBorder: #999DA4; --y26-dark-primaryText: #F0F1F2; --y26-dark-reader: #2D2D30; --y26-dark-secondaryText: #C3C5CA; --y26-dark-sidebarSelected: #4A4D52; --y26-dark-sidebarSelectedText: #F7F8F9; --y26-dark-textAccent: #C9CDD3; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="obsidian-gold"] { --y26-dark-controlBorder: #8C8573; --y26-dark-primaryText: #F2F0E9; --y26-dark-reader: #1C1C19; --y26-dark-secondaryText: #C1BDB0; --y26-dark-sidebarSelected: #383329; --y26-dark-sidebarSelectedText: #F7F1DF; --y26-dark-textAccent: #E4C783; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="infomaniak"] { --y26-dark-controlBorder: #858992; --y26-dark-primaryText: #F1F2F5; --y26-dark-reader: #1E1E1E; --y26-dark-secondaryText: #C1C3CA; --y26-dark-sidebarSelected: #41445A; --y26-dark-sidebarSelectedText: #F1F2F5; --y26-dark-textAccent: #F28DB6; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="warm"][data-y26-dark-accent="a28"] { --y26-dark-textAccent: #F7F2E2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="dune"][data-y26-dark-accent="a40"] { --y26-dark-textAccent: #F6F0E8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="warm"][data-y26-dark-accent="a40"] { --y26-dark-textAccent: #F7F2E2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="dune"][data-y26-dark-accent="a27"] { --y26-dark-textAccent: #F6F0E8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="warm"][data-y26-dark-accent="a27"] { --y26-dark-textAccent: #F7F2E2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="dune"][data-y26-dark-accent="a28"] { --y26-dark-textAccent: #F6F0E8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="slate"][data-y26-dark-accent="a40"] { --y26-dark-textAccent: #EDF1F7; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="slate"][data-y26-dark-accent="a28"] { --y26-dark-textAccent: #EDF1F7; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="juniper"][data-y26-dark-accent="a28"] { --y26-dark-textAccent: #F3F6E8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="juniper"][data-y26-dark-accent="a40"] { --y26-dark-textAccent: #F3F6E8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="juniper"][data-y26-dark-accent="a27"] { --y26-dark-textAccent: #F3F6E8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="graphite"][data-y26-dark-accent="a3"] { --y26-dark-textAccent: #F1F1F2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="burgundy"][data-y26-dark-accent="a40"] { --y26-dark-textAccent: #FCEDEB; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="graphite"][data-y26-dark-accent="a40"] { --y26-dark-textAccent: #F1F1F2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="mulberry"][data-y26-dark-accent="a40"] { --y26-dark-textAccent: #F7ECF3; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="tidepool"][data-y26-dark-accent="a40"] { --y26-dark-textAccent: #EDF9F6; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="graphite"][data-y26-dark-accent="a28"] { --y26-dark-textAccent: #F1F1F2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="tidepool"][data-y26-dark-accent="a28"] { --y26-dark-textAccent: #EDF9F6; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="lavender"][data-y26-dark-accent="a40"] { --y26-dark-textAccent: #F4EBF8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="graphite"][data-y26-dark-accent="a27"] { --y26-dark-textAccent: #F1F1F2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="mulberry"][data-y26-dark-accent="a27"] { --y26-dark-textAccent: #F7ECF3; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="tidepool"][data-y26-dark-accent="a27"] { --y26-dark-textAccent: #EDF9F6; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="burgundy"][data-y26-dark-accent="a28"] { --y26-dark-textAccent: #FCEDEB; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="lavender"][data-y26-dark-accent="a28"] { --y26-dark-textAccent: #F4EBF8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="mulberry"][data-y26-dark-accent="a28"] { --y26-dark-textAccent: #F7ECF3; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="evergreen"][data-y26-dark-accent="a40"] { --y26-dark-textAccent: #EEF7EE; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="evergreen"][data-y26-dark-accent="a27"] { --y26-dark-textAccent: #EEF7EE; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="evergreen"][data-y26-dark-accent="a28"] { --y26-dark-textAccent: #EEF7EE; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="terracotta"][data-y26-dark-accent="a40"] { --y26-dark-textAccent: #F8EEE5; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="terracotta"][data-y26-dark-accent="a27"] { --y26-dark-textAccent: #F8EEE5; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="terracotta"][data-y26-dark-accent="a28"] { --y26-dark-textAccent: #F8EEE5; }
+  }
+}
+/* End generated alert palette. */
+
+/* Alert accent uses the approved action colours from the frozen theme catalog. */
+@-moz-document url("chrome://messenger/content/newmailalert.xhtml") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a0"] { --y26-light-action: #55558d; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a1"] { --y26-light-action: #605a75; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a2"] { --y26-light-action: #245da8; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a3"] { --y26-light-action: #174a8b; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a4"] { --y26-light-action: #00668d; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a5"] { --y26-light-action: #0c536a; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a6"] { --y26-light-action: #11675f; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a7"] { --y26-light-action: #176447; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a8"] { --y26-light-action: #0c6534; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a9"] { --y26-light-action: #55501a; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a10"] { --y26-light-action: #526b16; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a11"] { --y26-light-action: #8b5b14; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a13"] { --y26-light-action: #8f4318; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a14"] { --y26-light-action: #a32957; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a15"] { --y26-light-action: #8e3442; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a16"] { --y26-light-action: #883650; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a17"] { --y26-light-action: #823b72; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a18"] { --y26-light-action: #703d75; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a19"] { --y26-light-action: #6040a8; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a20"] { --y26-light-action: #454e99; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a21"] { --y26-light-action: #345c83; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a22"] { --y26-light-action: #007a91; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a23"] { --y26-light-action: #3c5e2f; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a24"] { --y26-light-action: #62601b; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a26"] { --y26-light-action: #824b2c; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a27"] { --y26-light-action: #7a3a19; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a28"] { --y26-light-action: #702543; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a29"] { --y26-light-action: #683f68; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a30"] { --y26-light-action: #763d88; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a31"] { --y26-light-action: #8a4fa8; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a32"] { --y26-light-action: #153d69; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a33"] { --y26-light-action: #126d79; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a37"] { --y26-light-action: #9c4205; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a38"] { --y26-light-action: #6a6b0b; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a39"] { --y26-light-action: #454856; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="a40"] { --y26-light-action: #6d22c9; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="marina"] { --y26-light-action: #256E78; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="champagne"] { --y26-light-action: #DCC8A4; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="atelier"] { --y26-light-action: #986038; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="dusty-rose"] { --y26-light-action: #C9A9BE; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="muted-sage"] { --y26-light-action: #A9BCA6; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="bordeaux"] { --y26-light-action: #91454A; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="nocturne"] { --y26-light-action: #6757AA; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="rosewood"] { --y26-light-action: #A05076; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="tuta"] { --y26-light-action: #EBCDD0; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="zoho"] { --y26-light-action: #2B65DE; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="muted-peach"] { --y26-light-action: #E3B89D; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="evergreen"] { --y26-light-action: #39704E; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="apple"] { --y26-light-action: #E7EBF0; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="gmail"] { --y26-light-action: #C4E7FE; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="spark"] { --y26-light-action: #1170BD; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="yahoo"] { --y26-light-action: #7B2CF4; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="proton"] { --y26-light-action: #6948E8; }
+    :root[data-y26-light-kind="custom"][data-y26-light-accent="dusty-crimson"] { --y26-light-action: #CC9891; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="clay-studio"] { --y26-light-action: #A74C29; }
+  :root[data-y26-light-kind="signature"][data-y26-light-preset="sunlit-yellow"] { --y26-light-action: #F1C83D; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="nordic-mist"] { --y26-light-action: #376F87; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="outlook"] { --y26-light-action: #2269B2; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="emclient"] { --y26-light-action: #FE9303; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="fastmail"] { --y26-light-action: #0769B6; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="graphite-silk"] { --y26-light-action: #626B75; }
+    :root[data-y26-light-kind="signature"][data-y26-light-preset="obsidian-gold"] { --y26-light-action: #D2B369; }
+    :root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="infomaniak"] { --y26-light-action: #D51C60; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="neutral"][data-y26-light-accent="a0"] { --y26-light-action: #55558D; }
+    :root[data-y26-light-kind="custom"][data-y26-light-palette="neutral"][data-y26-light-accent="a1"] { --y26-light-action: #605A75; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a0"] { --y26-dark-action: #9696d0; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a1"] { --y26-dark-action: #a49ab9; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a2"] { --y26-dark-action: #83b8ff; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a3"] { --y26-dark-action: #5a96d5; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a4"] { --y26-dark-action: #bce5f0; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a5"] { --y26-dark-action: #5bb8df; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a6"] { --y26-dark-action: #64c9ac; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a7"] { --y26-dark-action: #68c89b; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a8"] { --y26-dark-action: #67db71; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a9"] { --y26-dark-action: #c6b35b; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a10"] { --y26-dark-action: #c3df70; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a11"] { --y26-dark-action: #f0c05d; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a13"] { --y26-dark-action: #f29a66; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a14"] { --y26-dark-action: #f58abb; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a15"] { --y26-dark-action: #f28b98; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a16"] { --y26-dark-action: #e88baa; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a17"] { --y26-dark-action: #e99bcf; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a18"] { --y26-dark-action: #d3a0e8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a19"] { --y26-dark-action: #b6a2f2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a20"] { --y26-dark-action: #a7b1ff; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a21"] { --y26-dark-action: #91b8d8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a22"] { --y26-dark-action: #65e0e8; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a23"] { --y26-dark-action: #89c86c; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a24"] { --y26-dark-action: #d4d06c; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a26"] { --y26-dark-action: #dfa878; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a27"] { --y26-dark-action: #ce6f31; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a28"] { --y26-dark-action: #cc5d86; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a29"] { --y26-dark-action: #cf9fcb; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a30"] { --y26-dark-action: #f078cf; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a31"] { --y26-dark-action: #eab9f2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a32"] { --y26-dark-action: #75a5d6; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a33"] { --y26-dark-action: #70c8d0; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a37"] { --y26-dark-action: #ffb33f; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a38"] { --y26-dark-action: #e3f15f; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a39"] { --y26-dark-action: #b9c0d2; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="a40"] { --y26-dark-action: #6B4CE0; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="marina"] { --y26-dark-action: #7DD4C9; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="champagne"] { --y26-dark-action: #B7A17C; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="atelier"] { --y26-dark-action: #C08858; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="dusty-rose"] { --y26-dark-action: #B58EA7; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="muted-sage"] { --y26-dark-action: #819A83; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="bordeaux"] { --y26-dark-action: #D69B96; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="nocturne"] { --y26-dark-action: #A99BE9; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="rosewood"] { --y26-dark-action: #D28EB1; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="tuta"] { --y26-dark-action: #ECA9B5; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="zoho"] { --y26-dark-action: #2B65DC; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="muted-peach"] { --y26-dark-action: #BC907B; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="evergreen"] { --y26-dark-action: #8CC39A; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="apple"] { --y26-dark-action: #373A42; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="gmail"] { --y26-dark-action: #FFFFFF; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="spark"] { --y26-dark-action: #1973BD; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="yahoo"] { --y26-dark-action: #7737D0; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="proton"] { --y26-dark-action: #6B4CE0; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-accent="dusty-crimson"] { --y26-dark-action: #B47D78; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="clay-studio"] { --y26-dark-action: #ECA07A; }
+  :root[data-y26-dark-kind="signature"][data-y26-dark-preset="sunlit-yellow"] { --y26-dark-action: #E8BD35; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="nordic-mist"] { --y26-dark-action: #83B7C9; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="outlook"] { --y26-dark-action: #4C92E3; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="emclient"] { --y26-dark-action: #FE9303; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="fastmail"] { --y26-dark-action: #6DB1E2; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="graphite-silk"] { --y26-dark-action: #BCC0C6; }
+    :root[data-y26-dark-kind="signature"][data-y26-dark-preset="obsidian-gold"] { --y26-dark-action: #D2B369; }
+    :root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="infomaniak"] { --y26-dark-action: #D51C60; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="neutral"][data-y26-dark-accent="a0"] { --y26-dark-action: #55558D; }
+    :root[data-y26-dark-kind="custom"][data-y26-dark-palette="neutral"][data-y26-dark-accent="a1"] { --y26-dark-action: #605A75; }
+  }
+}
+
+/* Primary accent roles for notification action labels. */
+@-moz-document url("chrome://messenger/content/newmailalert.xhtml") {
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+:root[data-y26-light-kind="signature"][data-y26-light-preset="obsidian-gold"]{--y26-light-notification-buttonText:#2C2519;}
+:root[data-y26-light-kind="signature"][data-y26-light-preset="atelier"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="signature"][data-y26-light-preset="nordic-mist"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="signature"][data-y26-light-preset="nocturne"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="signature"][data-y26-light-preset="evergreen"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="signature"][data-y26-light-preset="rosewood"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="signature"][data-y26-light-preset="marina"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="signature"][data-y26-light-preset="clay-studio"]{--y26-light-notification-buttonText:#FFFFFF;}
+  :root[data-y26-light-kind="signature"][data-y26-light-preset="sunlit-yellow"]{--y26-light-notification-buttonText:#30291C;}
+:root[data-y26-light-kind="signature"][data-y26-light-preset="bordeaux"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="signature"][data-y26-light-preset="graphite-silk"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="proton"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="gmail"]{--y26-light-notification-buttonText:#18334C;}
+:root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="outlook"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="apple"]{--y26-light-notification-buttonText:#27303B;}
+:root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="yahoo"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="fastmail"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="zoho"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="tuta"]{--y26-light-notification-buttonText:#632E38;}
+:root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="spark"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="emclient"]{--y26-light-notification-buttonText:#161616;}
+:root[data-y26-light-kind="mail-inspired"][data-y26-light-preset="infomaniak"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a0"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a1"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a2"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a3"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a4"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a5"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a6"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a7"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a8"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a9"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a10"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a11"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a13"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a14"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a15"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a16"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a17"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a18"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a19"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a20"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a21"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a22"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a23"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a24"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a26"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a27"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a28"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a29"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a30"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a31"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a32"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a33"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a37"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a38"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a39"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="a40"]{--y26-light-notification-buttonText:#FFFFFF;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="muted-sage"]{--y26-light-notification-buttonText:#161616;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="champagne"]{--y26-light-notification-buttonText:#161616;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="muted-peach"]{--y26-light-notification-buttonText:#161616;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="dusty-rose"]{--y26-light-notification-buttonText:#161616;}
+:root[data-y26-light-kind="custom"][data-y26-light-accent="dusty-crimson"]{--y26-light-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="signature"][data-y26-dark-preset="obsidian-gold"]{--y26-dark-notification-buttonText:#2C2519;}
+:root[data-y26-dark-kind="signature"][data-y26-dark-preset="atelier"]{--y26-dark-notification-buttonText:#282017;}
+:root[data-y26-dark-kind="signature"][data-y26-dark-preset="nordic-mist"]{--y26-dark-notification-buttonText:#18323E;}
+:root[data-y26-dark-kind="signature"][data-y26-dark-preset="nocturne"]{--y26-dark-notification-buttonText:#25213B;}
+:root[data-y26-dark-kind="signature"][data-y26-dark-preset="evergreen"]{--y26-dark-notification-buttonText:#203B29;}
+:root[data-y26-dark-kind="signature"][data-y26-dark-preset="rosewood"]{--y26-dark-notification-buttonText:#372330;}
+:root[data-y26-dark-kind="signature"][data-y26-dark-preset="marina"]{--y26-dark-notification-buttonText:#133A37;}
+:root[data-y26-dark-kind="signature"][data-y26-dark-preset="clay-studio"]{--y26-dark-notification-buttonText:#45251A;}
+  :root[data-y26-dark-kind="signature"][data-y26-dark-preset="sunlit-yellow"]{--y26-dark-notification-buttonText:#30291C;}
+:root[data-y26-dark-kind="signature"][data-y26-dark-preset="bordeaux"]{--y26-dark-notification-buttonText:#3B1D1D;}
+:root[data-y26-dark-kind="signature"][data-y26-dark-preset="graphite-silk"]{--y26-dark-notification-buttonText:#25282D;}
+:root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="proton"]{--y26-dark-notification-buttonText:#FFFFFF;}
+:root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="gmail"]{--y26-dark-notification-buttonText:#252525;}
+:root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="outlook"]{--y26-dark-notification-buttonText:#142034;}
+:root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="apple"]{--y26-dark-notification-buttonText:#F0F2F6;}
+:root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="yahoo"]{--y26-dark-notification-buttonText:#FFFFFF;}
+:root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="fastmail"]{--y26-dark-notification-buttonText:#172C40;}
+:root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="zoho"]{--y26-dark-notification-buttonText:#FFFFFF;}
+:root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="tuta"]{--y26-dark-notification-buttonText:#562B32;}
+:root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="spark"]{--y26-dark-notification-buttonText:#FFFFFF;}
+:root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="emclient"]{--y26-dark-notification-buttonText:#21190F;}
+:root[data-y26-dark-kind="mail-inspired"][data-y26-dark-preset="infomaniak"]{--y26-dark-notification-buttonText:#FFFFFF;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#FFFFFF;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="graphite"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="oled"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="slate"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="midnight"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="lavender"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="tidepool"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="evergreen"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="juniper"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="warm"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="dune"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="terracotta"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="burgundy"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="mulberry"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="espresso"][data-y26-dark-accent="a0"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#FFFFFF;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="graphite"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="oled"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="slate"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="midnight"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="lavender"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="tidepool"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="evergreen"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="juniper"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="warm"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="dune"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="terracotta"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="burgundy"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="mulberry"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="espresso"][data-y26-dark-accent="a1"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a2"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a3"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a4"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a5"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a6"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a7"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a8"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a9"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a10"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a11"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a13"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a14"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a15"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a16"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a17"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a18"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a19"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a20"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a21"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a22"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a23"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a24"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a26"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a27"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a28"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a29"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a30"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a31"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a32"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a33"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a37"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a38"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a39"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="a40"]{--y26-dark-notification-buttonText:#FFFFFF;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="muted-sage"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="champagne"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="muted-peach"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="dusty-rose"]{--y26-dark-notification-buttonText:#161616;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-accent="dusty-crimson"]{--y26-dark-notification-buttonText:#161616;}
+}
+}
+
+@-moz-document url("chrome://messenger/content/newmailalert.xhtml") {
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="neutral"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="graphite"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="oled"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="slate"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="midnight"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="lavender"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="tidepool"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="evergreen"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="juniper"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="warm"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="dune"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="terracotta"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="burgundy"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="mulberry"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-light-kind="custom"][data-y26-light-selection][data-y26-light-palette="espresso"]{--y26-light-primaryText:#252330;--y26-light-secondaryText:#615D70;--y26-light-controlBorder:#818191;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="neutral"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="graphite"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="oled"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="slate"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="midnight"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="lavender"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="tidepool"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="evergreen"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="juniper"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="warm"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="dune"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="terracotta"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="burgundy"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="mulberry"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+:root[data-y26-dark-kind="custom"][data-y26-dark-selection][data-y26-dark-palette="espresso"]{--y26-dark-primaryText:#ECEAF2;--y26-dark-secondaryText:#A29FAD;--y26-dark-controlBorder:#81808E;}
+}
+}
+
+@-moz-document url("chrome://messenger/content/newmailalert.xhtml") {
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+:root[data-y26-light-kind="custom"][data-y26-light-palette="neutral"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="graphite"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="oled"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="slate"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="midnight"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="lavender"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="tidepool"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="evergreen"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="juniper"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="warm"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="dune"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="terracotta"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="burgundy"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="mulberry"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="espresso"][data-y26-light-accent="soft-graphite"] { --y26-light-action: #65676B; --y26-light-textAccent: #65676B; --y26-light-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="neutral"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="graphite"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="oled"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="slate"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="midnight"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="lavender"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="tidepool"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="evergreen"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="juniper"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="warm"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="dune"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="terracotta"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="burgundy"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="mulberry"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="espresso"][data-y26-dark-accent="soft-graphite"] { --y26-dark-action: #96989C; --y26-dark-textAccent: #96989C; --y26-dark-notification-buttonText: #000000; }
+}
+}
+
+@-moz-document url("chrome://messenger/content/newmailalert.xhtml") {
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+:root[data-y26-light-kind="custom"][data-y26-light-palette="neutral"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #949494; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="graphite"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #878787; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="oled"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #949494; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="slate"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #919191; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="midnight"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #909090; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="lavender"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #919191; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="tidepool"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #919191; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="evergreen"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #929292; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="juniper"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #929292; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="warm"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #929292; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="dune"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #929292; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="terracotta"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #909090; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="burgundy"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #909090; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="mulberry"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #8d8d8d; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-light-kind="custom"][data-y26-light-palette="espresso"][data-y26-light-accent="mist-grey"] { --y26-light-action: #B2B4B8; --y26-light-textAccent: #8e8e8e; --y26-light-notification-buttonText: #000000; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="neutral"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #646464; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="graphite"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #797979; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="oled"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #5d5d5d; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="slate"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #6b6b6b; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="midnight"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #656565; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="lavender"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #6a6a6a; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="tidepool"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #737373; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="evergreen"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #707070; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="juniper"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #6f6f6f; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="warm"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #6c6c6c; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="dune"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #6c6c6c; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="terracotta"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #737373; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="burgundy"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #6c6c6c; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="mulberry"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #6e6e6e; --y26-dark-notification-buttonText: #FFFFFF; }
+:root[data-y26-dark-kind="custom"][data-y26-dark-palette="espresso"][data-y26-dark-accent="mist-grey"] { --y26-dark-action: #52545A; --y26-dark-textAccent: #636363; --y26-dark-notification-buttonText: #FFFFFF; }
+}
+}
+
+/* Only explicit notification colours override the frozen alert recipe. */
+@-moz-document url("chrome://messenger/content/newmailalert.xhtml") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) and (prefers-color-scheme: light) {
+    :root#newMailAlertNotification[data-y26-alert="custom"][data-y26-light-built-notificationbackground] { --y26-alert-surface: var(--y26-light-built-notificationbackground); }
+    :root#newMailAlertNotification[data-y26-alert="custom"][data-y26-light-built-notificationaccent] { --y26-alert-accent: var(--y26-light-built-notificationaccent); }
+    :root#newMailAlertNotification[data-y26-alert="custom"][data-y26-light-built-notificationtext] { --y26-alert-text: var(--y26-light-built-notificationtext); }
+    :root#newMailAlertNotification[data-y26-alert="custom"][data-y26-light-built-notificationsecondarytext] { --y26-alert-muted: var(--y26-light-built-notificationsecondarytext); }
+    :root#newMailAlertNotification[data-y26-alert="custom"][data-y26-light-built-notificationbuttonbackground] { --y26-alert-button: var(--y26-light-built-notificationbuttonbackground); }
+    :root#newMailAlertNotification[data-y26-alert="custom"][data-y26-light-built-notificationbuttontext] { --y26-alert-button-text: var(--y26-light-built-notificationbuttontext); }
+  }
+  @media (forced-colors: none) and (prefers-contrast: no-preference) and (prefers-color-scheme: dark) {
+    :root#newMailAlertNotification[data-y26-alert="custom"][data-y26-dark-built-notificationbackground] { --y26-alert-surface: var(--y26-dark-built-notificationbackground); }
+    :root#newMailAlertNotification[data-y26-alert="custom"][data-y26-dark-built-notificationaccent] { --y26-alert-accent: var(--y26-dark-built-notificationaccent); }
+    :root#newMailAlertNotification[data-y26-alert="custom"][data-y26-dark-built-notificationtext] { --y26-alert-text: var(--y26-dark-built-notificationtext); }
+    :root#newMailAlertNotification[data-y26-alert="custom"][data-y26-dark-built-notificationsecondarytext] { --y26-alert-muted: var(--y26-dark-built-notificationsecondarytext); }
+    :root#newMailAlertNotification[data-y26-alert="custom"][data-y26-dark-built-notificationbuttonbackground] { --y26-alert-button: var(--y26-dark-built-notificationbuttonbackground); }
+    :root#newMailAlertNotification[data-y26-alert="custom"][data-y26-dark-built-notificationbuttontext] { --y26-alert-button-text: var(--y26-dark-built-notificationbuttontext); }
+  }
+}

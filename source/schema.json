@@ -1,0 +1,1189 @@
+[
+  {
+    "namespace": "modernMail",
+    "functions": [
+      {
+        "name": "configure",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "settings",
+            "type": "object",
+            "properties": {
+              "logoConsentRevision": {
+                "type": "string",
+                "optional": true
+              },
+              "themeOnly": {
+                "type": "boolean",
+                "optional": true
+              },
+              "themeLightSelection": {
+                "type": "object",
+                "optional": true,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "mail-inspired",
+                      "signature",
+                      "custom"
+                    ]
+                  },
+                  "presetId": {
+                    "type": "string",
+                    "enum": [
+                      "proton",
+                      "gmail",
+                      "outlook",
+                      "apple",
+                      "yahoo",
+                      "fastmail",
+                      "zoho",
+                      "tuta",
+                      "spark",
+                      "emclient",
+                      "infomaniak",
+                      "obsidian-gold",
+                      "atelier",
+                      "nordic-mist",
+                      "nocturne",
+                      "evergreen",
+                      "rosewood",
+                      "marina",
+                      "clay-studio",
+                      "sunlit-yellow",
+                      "bordeaux",
+                      "graphite-silk"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                   "basePreset": {
+                     "type": "object",
+                     "optional": "omit-key-if-missing",
+                     "properties": {
+                       "version": {"type": "integer", "minimum": 1, "maximum": 1},
+                       "kind": {"type": "string", "enum": ["classic", "mail-inspired", "signature"]},
+                       "presetId": {"type": "string", "optional": "omit-key-if-missing"},
+                       "classicAccent": {"type": "string", "enum": ["indigo", "lavender"], "optional": "omit-key-if-missing"}
+                     }
+                   },
+                  "paletteId": {
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "graphite",
+                      "oled",
+                      "slate",
+                      "midnight",
+                      "lavender",
+                      "tidepool",
+                      "evergreen",
+                      "juniper",
+                      "warm",
+                      "dune",
+                      "terracotta",
+                      "burgundy",
+                      "mulberry",
+                      "espresso"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                  "accentId": {
+                    "type": "string",
+                    "enum": [
+                      "a0",
+                      "a1",
+                      "a2",
+                      "a3",
+                      "a4",
+                      "a5",
+                      "a6",
+                      "a7",
+                      "a8",
+                      "a9",
+                      "a10",
+                      "a11",
+                      "a13",
+                      "a14",
+                      "a15",
+                      "a16",
+                      "a17",
+                      "a18",
+                      "a19",
+                      "a20",
+                      "a21",
+                      "a22",
+                      "a23",
+                      "a24",
+                      "a26",
+                      "a27",
+                      "a28",
+                      "a29",
+                      "a30",
+                      "a31",
+                      "a32",
+                      "a33",
+                      "a37",
+                      "a38",
+                      "a39",
+                      "a40",
+                      "muted-sage",
+                      "champagne",
+                      "muted-peach",
+                      "dusty-rose",
+                      "dusty-crimson",
+                      "soft-graphite",
+                      "mist-grey"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                  "selectionId": {
+                    "type": "string",
+                    "enum": [
+                      "palette",
+                      "a0",
+                      "a1",
+                      "a2",
+                      "a3",
+                      "a4",
+                      "a5",
+                      "a6",
+                      "a7",
+                      "a8",
+                      "a9",
+                      "a10",
+                      "a11",
+                      "a13",
+                      "a14",
+                      "a15",
+                      "a16",
+                      "a17",
+                      "a18",
+                      "a19",
+                      "a20",
+                      "a21",
+                      "a22",
+                      "a23",
+                      "a24",
+                      "a26",
+                      "a27",
+                      "a28",
+                      "a29",
+                      "a30",
+                      "a31",
+                      "a32",
+                      "a33",
+                      "a37",
+                      "a38",
+                      "a39",
+                      "a40",
+                      "muted-sage",
+                      "champagne",
+                      "muted-peach",
+                      "dusty-rose",
+                      "dusty-crimson",
+                      "soft-graphite",
+                      "mist-grey"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                  "folderSelectionId": {
+                    "type": "string",
+                    "enum": [
+                      "selection",
+                      "a0",
+                      "a1",
+                      "a2",
+                      "a3",
+                      "a4",
+                      "a5",
+                      "a6",
+                      "a7",
+                      "a8",
+                      "a9",
+                      "a10",
+                      "a11",
+                      "a13",
+                      "a14",
+                      "a15",
+                      "a16",
+                      "a17",
+                      "a18",
+                      "a19",
+                      "a20",
+                      "a21",
+                      "a22",
+                      "a23",
+                      "a24",
+                      "a26",
+                      "a27",
+                      "a28",
+                      "a29",
+                      "a30",
+                      "a31",
+                      "a32",
+                      "a33",
+                      "a37",
+                      "a38",
+                      "a39",
+                      "a40",
+                      "muted-sage",
+                      "champagne",
+                      "muted-peach",
+                      "dusty-rose",
+                      "dusty-crimson",
+                      "soft-graphite",
+                      "mist-grey"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                  "calendarSelectionId": {
+                    "type": "string",
+                    "enum": [
+                      "selection",
+                      "a0",
+                      "a1",
+                      "a2",
+                      "a3",
+                      "a4",
+                      "a5",
+                      "a6",
+                      "a7",
+                      "a8",
+                      "a9",
+                      "a10",
+                      "a11",
+                      "a13",
+                      "a14",
+                      "a15",
+                      "a16",
+                      "a17",
+                      "a18",
+                      "a19",
+                      "a20",
+                      "a21",
+                      "a22",
+                      "a23",
+                      "a24",
+                      "a26",
+                      "a27",
+                      "a28",
+                      "a29",
+                      "a30",
+                      "a31",
+                      "a32",
+                      "a33",
+                      "a37",
+                      "a38",
+                      "a39",
+                      "a40",
+                      "muted-sage",
+                      "champagne",
+                      "muted-peach",
+                      "dusty-rose",
+                      "dusty-crimson",
+                      "soft-graphite",
+                      "mist-grey"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                  "focusId": {
+                    "type": "string",
+                    "enum": [
+                      "accent",
+                      "a0",
+                      "a1",
+                      "a2",
+                      "a3",
+                      "a4",
+                      "a5",
+                      "a6",
+                      "a7",
+                      "a8",
+                      "a9",
+                      "a10",
+                      "a11",
+                      "a13",
+                      "a14",
+                      "a15",
+                      "a16",
+                      "a17",
+                      "a18",
+                      "a19",
+                      "a20",
+                      "a21",
+                      "a22",
+                      "a23",
+                      "a24",
+                      "a26",
+                      "a27",
+                      "a28",
+                      "a29",
+                      "a30",
+                      "a31",
+                      "a32",
+                      "a33",
+                      "a37",
+                      "a38",
+                      "a39",
+                      "a40",
+                      "muted-sage",
+                      "champagne",
+                      "muted-peach",
+                      "dusty-rose",
+                      "dusty-crimson",
+                      "soft-graphite",
+                      "mist-grey"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSidebar": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildList": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildReader": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSelection": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildFolder": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildCalendar": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildFocus": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildAction": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildContactsAction": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildCalendarAction": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildComposeAction": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSidebarText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildAvatar": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildAvatarSelected": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildUnread": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildHover": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSecondaryText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSelectedText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildFolderText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildActionText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSidebarDivider": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildField": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildControlBorder": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSidebarFocus": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "notificationVersion": {
+                    "type": "integer",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildNotificationBackground": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildNotificationAccent": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildNotificationText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildNotificationSecondaryText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildNotificationButtonBackground": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildNotificationButtonText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildActionBorder": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildIcons": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildDivider": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildReaderText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  }
+                }
+              },
+              "themeDarkSelection": {
+                "type": "object",
+                "optional": true,
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "mail-inspired",
+                      "signature",
+                      "custom"
+                    ]
+                  },
+                  "presetId": {
+                    "type": "string",
+                    "enum": [
+                      "proton",
+                      "gmail",
+                      "outlook",
+                      "apple",
+                      "yahoo",
+                      "fastmail",
+                      "zoho",
+                      "tuta",
+                      "spark",
+                      "emclient",
+                      "infomaniak",
+                      "obsidian-gold",
+                      "atelier",
+                      "nordic-mist",
+                      "nocturne",
+                      "evergreen",
+                      "rosewood",
+                      "marina",
+                      "clay-studio",
+                      "sunlit-yellow",
+                      "bordeaux",
+                      "graphite-silk"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                   "basePreset": {
+                     "type": "object",
+                     "optional": "omit-key-if-missing",
+                     "properties": {
+                       "version": {"type": "integer", "minimum": 1, "maximum": 1},
+                       "kind": {"type": "string", "enum": ["classic", "mail-inspired", "signature"]},
+                       "presetId": {"type": "string", "optional": "omit-key-if-missing"},
+                       "classicAccent": {"type": "string", "enum": ["indigo", "lavender"], "optional": "omit-key-if-missing"}
+                     }
+                   },
+                  "paletteId": {
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "graphite",
+                      "oled",
+                      "slate",
+                      "midnight",
+                      "lavender",
+                      "tidepool",
+                      "evergreen",
+                      "juniper",
+                      "warm",
+                      "dune",
+                      "terracotta",
+                      "burgundy",
+                      "mulberry",
+                      "espresso"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                  "accentId": {
+                    "type": "string",
+                    "enum": [
+                      "a0",
+                      "a1",
+                      "a2",
+                      "a3",
+                      "a4",
+                      "a5",
+                      "a6",
+                      "a7",
+                      "a8",
+                      "a9",
+                      "a10",
+                      "a11",
+                      "a13",
+                      "a14",
+                      "a15",
+                      "a16",
+                      "a17",
+                      "a18",
+                      "a19",
+                      "a20",
+                      "a21",
+                      "a22",
+                      "a23",
+                      "a24",
+                      "a26",
+                      "a27",
+                      "a28",
+                      "a29",
+                      "a30",
+                      "a31",
+                      "a32",
+                      "a33",
+                      "a37",
+                      "a38",
+                      "a39",
+                      "a40",
+                      "muted-sage",
+                      "champagne",
+                      "muted-peach",
+                      "dusty-rose",
+                      "dusty-crimson",
+                      "soft-graphite",
+                      "mist-grey"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                  "selectionId": {
+                    "type": "string",
+                    "enum": [
+                      "palette",
+                      "a0",
+                      "a1",
+                      "a2",
+                      "a3",
+                      "a4",
+                      "a5",
+                      "a6",
+                      "a7",
+                      "a8",
+                      "a9",
+                      "a10",
+                      "a11",
+                      "a13",
+                      "a14",
+                      "a15",
+                      "a16",
+                      "a17",
+                      "a18",
+                      "a19",
+                      "a20",
+                      "a21",
+                      "a22",
+                      "a23",
+                      "a24",
+                      "a26",
+                      "a27",
+                      "a28",
+                      "a29",
+                      "a30",
+                      "a31",
+                      "a32",
+                      "a33",
+                      "a37",
+                      "a38",
+                      "a39",
+                      "a40",
+                      "muted-sage",
+                      "champagne",
+                      "muted-peach",
+                      "dusty-rose",
+                      "dusty-crimson",
+                      "soft-graphite",
+                      "mist-grey"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                  "folderSelectionId": {
+                    "type": "string",
+                    "enum": [
+                      "selection",
+                      "a0",
+                      "a1",
+                      "a2",
+                      "a3",
+                      "a4",
+                      "a5",
+                      "a6",
+                      "a7",
+                      "a8",
+                      "a9",
+                      "a10",
+                      "a11",
+                      "a13",
+                      "a14",
+                      "a15",
+                      "a16",
+                      "a17",
+                      "a18",
+                      "a19",
+                      "a20",
+                      "a21",
+                      "a22",
+                      "a23",
+                      "a24",
+                      "a26",
+                      "a27",
+                      "a28",
+                      "a29",
+                      "a30",
+                      "a31",
+                      "a32",
+                      "a33",
+                      "a37",
+                      "a38",
+                      "a39",
+                      "a40",
+                      "muted-sage",
+                      "champagne",
+                      "muted-peach",
+                      "dusty-rose",
+                      "dusty-crimson",
+                      "soft-graphite",
+                      "mist-grey"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                  "calendarSelectionId": {
+                    "type": "string",
+                    "enum": [
+                      "selection",
+                      "a0",
+                      "a1",
+                      "a2",
+                      "a3",
+                      "a4",
+                      "a5",
+                      "a6",
+                      "a7",
+                      "a8",
+                      "a9",
+                      "a10",
+                      "a11",
+                      "a13",
+                      "a14",
+                      "a15",
+                      "a16",
+                      "a17",
+                      "a18",
+                      "a19",
+                      "a20",
+                      "a21",
+                      "a22",
+                      "a23",
+                      "a24",
+                      "a26",
+                      "a27",
+                      "a28",
+                      "a29",
+                      "a30",
+                      "a31",
+                      "a32",
+                      "a33",
+                      "a37",
+                      "a38",
+                      "a39",
+                      "a40",
+                      "muted-sage",
+                      "champagne",
+                      "muted-peach",
+                      "dusty-rose",
+                      "dusty-crimson",
+                      "soft-graphite",
+                      "mist-grey"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                  "focusId": {
+                    "type": "string",
+                    "enum": [
+                      "accent",
+                      "a0",
+                      "a1",
+                      "a2",
+                      "a3",
+                      "a4",
+                      "a5",
+                      "a6",
+                      "a7",
+                      "a8",
+                      "a9",
+                      "a10",
+                      "a11",
+                      "a13",
+                      "a14",
+                      "a15",
+                      "a16",
+                      "a17",
+                      "a18",
+                      "a19",
+                      "a20",
+                      "a21",
+                      "a22",
+                      "a23",
+                      "a24",
+                      "a26",
+                      "a27",
+                      "a28",
+                      "a29",
+                      "a30",
+                      "a31",
+                      "a32",
+                      "a33",
+                      "a37",
+                      "a38",
+                      "a39",
+                      "a40",
+                      "muted-sage",
+                      "champagne",
+                      "muted-peach",
+                      "dusty-rose",
+                      "dusty-crimson",
+                      "soft-graphite",
+                      "mist-grey"
+                    ],
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSidebar": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildList": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildReader": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSelection": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildFolder": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildCalendar": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildFocus": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildAction": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildContactsAction": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildCalendarAction": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildComposeAction": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSidebarText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildAvatar": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildAvatarSelected": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildUnread": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildHover": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSecondaryText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSelectedText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildFolderText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildActionText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSidebarDivider": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildField": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildControlBorder": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildSidebarFocus": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "notificationVersion": {
+                    "type": "integer",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildNotificationBackground": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildNotificationAccent": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildNotificationText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildNotificationSecondaryText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildNotificationButtonBackground": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildNotificationButtonText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildActionBorder": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildIcons": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildDivider": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  },
+                  "buildReaderText": {
+                    "type": "string",
+                    "optional": "omit-key-if-missing"
+                  }
+                }
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 70,
+                "maximum": 105
+              },
+              "accent": {
+                "type": "string",
+                "enum": [
+                  "indigo",
+                  "lavender"
+                ]
+              },
+              "avatars": {
+                "type": "boolean"
+              },
+              "localContactPhotos": {
+                "type": "boolean",
+                "optional": true
+              },
+              "shortNames": {
+                "type": "boolean"
+              },
+              "previews": {
+                "type": "boolean"
+              },
+              "includeDrafts": {
+                "type": "boolean",
+                "optional": true
+              },
+              "mimePreviews": {
+                "type": "boolean"
+              },
+              "actionRead": {
+                "type": "boolean"
+              },
+              "actionReply": {
+                "type": "boolean"
+              },
+              "actionReplyAll": {
+                "type": "boolean"
+              },
+              "actionForward": {
+                "type": "boolean"
+              },
+              "actionArchive": {
+                "type": "boolean"
+              },
+              "actionSpam": {
+                "type": "boolean"
+              },
+              "actionDelete": {
+                "type": "boolean"
+              },
+              "senderNameOnly": {
+                "type": "boolean"
+              },
+              "accountLabelMode": {
+                "type": "string",
+                "enum": [
+                  "short",
+                  "full",
+                  "sender",
+                  "color"
+                ]
+              },
+              "timeMode": {
+                "type": "string",
+                "enum": [
+                  "today",
+                  "all",
+                  "none"
+                ]
+              },
+              "readerActionsMode": {
+                "type": "string",
+                "enum": [
+                  "icon",
+                  "iconText"
+                ]
+              },
+              "notificationPreview": {
+                "type": "boolean",
+                "optional": true
+              },
+              "notificationImapPreview": {
+                "type": "boolean",
+                "optional": true
+              },
+              "notificationStyle": {
+                "type": "string",
+                "enum": [
+                  "custom",
+                  "application"
+                ],
+                "optional": true
+              },
+              "logoSubdomainFallback": {
+                "type": "boolean",
+                "optional": true
+              },
+              "logoProvider": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "ddg",
+                  "google",
+                  "google-ddg",
+                  "ddg-google"
+                ],
+                "optional": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "getHostThemeMode",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "getLogoConsentState",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "commitLogoConsent",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {"name": "revision", "type": "string", "maxLength": 64},
+          {"name": "mode", "type": "string", "enum": ["none", "google", "ddg", "google-ddg", "ddg-google"]},
+          {"name": "serial", "type": "integer", "minimum": 0}
+        ]
+      },
+      {
+        "name": "getCompatibilityState",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "diagnostics",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "provideExcerpt",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "ticket",
+            "type": "integer"
+          },
+          {
+            "name": "ok",
+            "type": "boolean"
+          },
+          {
+            "name": "text",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "provideLogo",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "ticket",
+            "type": "integer"
+          },
+          {
+            "name": "image",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "enum": [
+              "success",
+              "miss",
+              "transient",
+              "rate"
+            ]
+          }
+        ]
+      }
+    ],
+    "events": [
+      {"name": "onLogoConsentChanged", "type": "function", "parameters": []},
+      {"name": "onCompatibilityChanged", "type": "function", "parameters": []},
+      {
+        "name": "onExcerptRequested",
+        "type": "function",
+        "parameters": [
+          {
+            "name": "messageId",
+            "type": "integer"
+          },
+          {
+            "name": "ticket",
+            "type": "integer"
+          }
+        ]
+      },
+      {
+        "name": "onLogoRequested",
+        "type": "function",
+        "parameters": [
+          {
+            "name": "provider",
+            "type": "string"
+          },
+          {
+            "name": "domain",
+            "type": "string"
+          },
+          {
+            "name": "ticket",
+            "type": "integer"
+          },
+          {
+            "name": "subdomain",
+            "type": "boolean"
+          }
+        ]
+      }
+    ]
+  }
+]

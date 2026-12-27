@@ -1,0 +1,6 @@
+/* Only the native Event/Task item document receives this author sheet. */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  :root:is(#calendar-event-dialog-inner,#calendar-task-dialog-inner)[data-y26-accent] #event-grid :is(datetimepicker,timepicker):not([disabled],:disabled,[readonly],[aria-invalid="true"],[aria-disabled="true"]) menulist:is(.datepicker-menulist,.timepicker-menulist):not([disabled],:disabled,[readonly],[aria-invalid="true"],[aria-disabled="true"]):focus-within::part(text-input) {
+    outline: none !important;
+  }
+}

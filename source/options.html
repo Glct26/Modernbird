@@ -1,0 +1,264 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modernbird</title><link rel="stylesheet" href="options.css"></head><body><main><header><img class="brand" src="modernbird.svg" width="48" height="48" alt=""><div><h1>Modernbird</h1><p>Appearance settings<span id="installedVersion"></span></p></div></header><div class="compatibility-recommendation"><p class="note">Cards View with 3 Rows is recommended. Table View is supported, but some message-card features are unavailable.</p><details class="settings-info"><summary>How to switch views</summary><p class="note">Open Message list display options (next to Quick Filter) and choose Cards View. For 3 Rows, use Settings → Appearance.</p></details></div><form id="themeForm" aria-labelledby="themeTitle">
+<section><h2 id="themeTitle">Themes</h2>
+<p class="note">Choose a theme for the active application appearance. Preview your selection before saving.</p>
+<fieldset id="themeFields" disabled>
+<div class="t-controls">
+<div class="theme-active"><span>Application appearance</span><strong id="themeActiveMode" role="status" aria-live="polite">Detecting mode…</strong><input id="themeMode" type="hidden" value="light"></div>
+<label>Collection<select id="themeGroup"><option value="ready">Ready-made themes</option><option value="custom">Build your own</option></select></label>
+</div>
+<div id="themeModeNotice" class="theme-mode-notice" role="status" aria-live="polite" hidden></div><p class="note compatibility-note" id="compatContrast" role="status" hidden></p>
+<div class="lp-layout"><div class="lp-panel" id="lpPanel" hidden>
+  <div class="lp-tools"><h2>Live preview</h2>
+    <select id="lpView" aria-label="Preview surface">
+      <option value="mail">Inbox</option><option value="table">Inbox Table</option><option value="reader">Reader</option><option value="readerEmpty">Empty Reader</option>
+      <option value="compose">Compose</option><option value="calendar">Calendar</option><option value="eventEditor">Event editor</option>
+      <option value="tasks">Tasks</option><option value="contacts">Address Book</option><option value="notifications">New mail alert</option>
+    </select>
+  </div>
+  <div id="lpStage" class="lp-stage" data-view="mail">
+    <div class="lp-rail">
+      <div class="lp-brand">Modernbird</div>
+      <div class="lp-button" tabindex="0">＋ New Message</div>
+      <div class="lp-current lp-folder-entry" tabindex="0"><svg class="lp-folder-icon" viewBox="0 0 16 16" focusable="false" aria-hidden="true"><path class="icon-body" d="M3.4 3.3H12.6L14.3 8V12.8Q14.3 13.4 13.7 13.4H2.3Q1.7 13.4 1.7 12.8V8Z"/><path d="M2 8H5.4L6.5 10.2H9.5L10.6 8H14"/></svg>Inbox <span>3</span></div><div class="lp-folder-entry"><svg class="lp-folder-icon" viewBox="0 0 16 16" focusable="false" aria-hidden="true"><path class="icon-body" d="M4 2H9.2L12 4.8V13.7H4Z"/><path d="M9.2 2V5H12M6.2 8H9.8M6.2 10.4H9.8"/></svg>Drafts</div><div class="lp-folder-entry"><svg class="lp-folder-icon" viewBox="0 0 16 16" focusable="false" aria-hidden="true"><path class="icon-body" d="M1.8 7L14 2.1L9.5 13.9L6.7 9.2Z"/><path d="M6.7 9.2L10.8 5.2"/></svg>Sent</div><div class="lp-folder-entry"><svg class="lp-folder-icon" viewBox="0 0 16 16" focusable="false" aria-hidden="true"><path class="icon-body" d="M3.3 5.3H12.7V13.5H3.3ZM2.2 2.5H13.8V5.3H2.2Z"/><path d="M6.4 8.6H9.6"/></svg>Archive</div>
+    </div>
+    <div class="lp-main">
+      <div class="lp-head">
+        <div class="lp-head-label"><b id="lpHeading">Inbox</b><span class="lp-mail-count">4 Messages</span></div>
+        <div class="lp-mail-actions">
+          <button type="button" id="lpQuickFilter" aria-expanded="false" aria-controls="lpFilterField"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3.2 2.2V13.8M8 2.2V13.8M12.8 2.2V13.8M1.5 6H4.9M6.3 10.6H9.7M11.1 4.8H14.5"/></svg>Quick Filter</button>
+          <svg viewBox="0 0 16 16"><path d="M2.2 4H13.8M2.2 8H13.8M2.2 12H13.8M5.6 2.5V5.5M10.1 6.5V9.5M6.6 10.5V13.5"/></svg>
+        </div>
+        <span class="lp-search">Search</span><input id="lpFilterField" class="lp-filter-field" type="search" aria-label="Filter sample messages" placeholder="Filter messages" hidden>
+      </div>
+      <div class="lp-page" data-page="mail" role="listbox" aria-label="Sample messages">
+        <div role="option" aria-selected="false" tabindex="-1" class="lp-unread"><i class="lp-message-avatar" aria-hidden="true">AM</i><span>10:18</span><b>Alex Morgan</b><div>Studio booking</div></div>
+        <div role="option" aria-selected="true" class="lp-picked" tabindex="0"><i class="lp-message-avatar" aria-hidden="true">SR</i><span>09:42</span><b>Sam Rivera</b><div>Project notes</div></div>
+        <div role="option" aria-selected="false" tabindex="-1"><i class="lp-message-avatar" aria-hidden="true">DT</i><span>Tue</span>Design team<div>Colour studies</div></div>
+        <div role="option" aria-selected="false" tabindex="-1"><i class="lp-message-avatar" aria-hidden="true">JL</i><span>Mon</span>Jordan Lee<div>Travel plans</div></div>
+      </div>
+      <div class="lp-page lp-mail-table" data-page="table" role="grid" aria-label="Sample messages" hidden>
+        <header role="row"><span role="columnheader">Subject</span><span role="columnheader">Correspondents</span><span role="columnheader">Date</span></header>
+        <div role="row" aria-selected="false" tabindex="-1" class="lp-unread"><b role="gridcell">Studio booking</b><span role="gridcell">Alex Morgan</span><time role="gridcell">10:18</time></div>
+        <div role="row" aria-selected="true" class="lp-picked" tabindex="0"><b role="gridcell">Project notes</b><span role="gridcell">Sam Rivera</span><time role="gridcell">09:42</time></div>
+        <div role="row" aria-selected="false" tabindex="-1"><b role="gridcell">Colour studies</b><span role="gridcell">Design team</span><time role="gridcell">Tue</time></div>
+        <div role="row" aria-selected="false" tabindex="-1"><b role="gridcell">Travel plans</b><span role="gridcell">Jordan Lee</span><time role="gridcell">Mon</time></div>
+      </div>
+      <div class="lp-page lp-native-reader" data-page="reader" hidden>
+        <header class="lp-native-reader-header">
+          <div class="lp-native-sender" data-native-region="expandedfromRow"><i aria-hidden="true">AM</i><strong>Alex Morgan</strong><time class="lp-reader-date">10:18</time></div>
+          <div class="lp-native-toolbar lp-reader-tools" data-native-region="header-view-toolbox" aria-label="Message actions sample">
+            <span><i aria-hidden="true">↶</i><b>Reply</b></span><span><i aria-hidden="true">↪</i><b>Forward</b></span><span><i aria-hidden="true">▤</i><b>Archive</b></span><span><i aria-hidden="true">×</i><b>Delete</b></span><span aria-label="More actions">⋯</span>
+          </div>
+          <div class="lp-native-recipient" data-native-region="expandedtoRow">To: team@example.com</div>
+          <strong class="lp-native-subject" data-native-region="expandedsubjectRow">Project notes</strong>
+        </header>
+        <div class="lp-native-message" data-native-region="messagepane"><p>The revised sketches are ready for review.</p></div>
+      </div>
+      <div class="lp-page lp-native-reader" data-page="readerEmpty" hidden><div class="lp-empty-reader" data-native-region="y26-reader-empty"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m6 13 18 14 18-14" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>No message selected</b></div></div>
+      <div class="lp-page lp-native-compose" data-page="compose" hidden>
+        <div class="lp-native-toolbar" data-native-region="composeToolbar2" aria-label="Compose toolbar sample">
+          <span class="lp-native-primary" tabindex="0">Send</span><span>Encryption</span><span>Spelling</span><span>Save</span><span class="lp-native-toolbar-end">Attach</span>
+        </div>
+        <dl class="lp-native-fields">
+          <div data-native-region="msgIdentity"><dt>From</dt><dd><select class="lp-compose-control" aria-label="Sample From account"><option>Alex Morgan &lt;alex@example.com&gt;</option></select></dd></div>
+          <div data-native-region="addressRowTo"><dt>To</dt><dd class="lp-compose-address"><span class="lp-native-pill">Sam Rivera</span><input class="lp-compose-control" aria-label="Sample To field" readonly></dd></div>
+          <div data-native-region="msgSubject"><dt>Subject</dt><dd><input class="lp-compose-control" aria-label="Sample Subject field" value="Re: Project notes" readonly></dd></div>
+        </dl>
+        <div class="lp-native-message lp-native-editor" data-native-region="messageEditor"><p>Thank you for the update.</p></div>
+      </div>
+      <div class="lp-page lp-native-calendar" data-page="calendar" hidden>
+        <aside class="lp-native-cal-sidebar" data-native-region="calSidebar">
+          <strong>December 2026</strong>
+          <div class="lp-native-mini" data-native-region="calMinimonth" aria-label="Mini calendar sample"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><b aria-label="Selected date">14</b><span data-calendar-today aria-current="date">15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span></div>
+          <div class="lp-cal-list-heading">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2.5 6H13.5M5 1.8V4.5M11 1.8V4.5M5 8.9H6M8 8.9H9M11 8.9H12M5 11.2H6M8 11.2H9"/></svg>
+            <strong>Calendars</strong>
+            <svg class="lp-cal-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 6.2L8 10.6L12.4 6.2"/></svg>
+          </div>
+          <ul class="lp-cal-list" aria-label="Calendars">
+            <li class="lp-native-calendar-name is-selected" aria-current="true" tabindex="0"><i class="lp-cal-dot" aria-hidden="true"></i><span title="Home">Home</span></li>
+            <li class="lp-native-calendar-name is-read-only"><i class="lp-cal-dot" aria-hidden="true"></i><span title="Birthdays in Personal Address Book">Birthdays in Personal Address Book</span><svg class="lp-cal-lock" viewBox="0 0 16 16" role="img" aria-label="Read only"><path d="M5.3 7V5.2Q5.3 2.3 8 2.3Q10.7 2.3 10.7 5.2V7"/><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M8 9.9V11.8"/></svg></li>
+          </ul>
+        </aside>
+        <div class="lp-native-calendar-main">
+          <div class="lp-native-toolbar lp-native-cal-header" data-native-region="calendarViewHeader">
+            <span class="lp-native-primary" tabindex="0">＋ New Event</span><span aria-label="Previous">‹</span><span aria-label="Today">▦</span><span aria-label="Next">›</span><strong>14–18 December 2026</strong>
+          </div>
+          <div class="lp-native-toolbar lp-calendar-modes" data-native-region="viewToggle"><strong>CW: 51</strong><div class="lp-calendar-segments" aria-label="Calendar views sample"><span>Day</span><span aria-current="true" tabindex="0">Week</span><span>Multiweek</span><span>Month</span></div></div>
+          <table class="lp-native-week" data-native-region="week-view" aria-label="Week view sample, 14 to 18 December 2026"><colgroup><col class="lp-time-column"><col span="5"></colgroup><thead><tr><td class="lp-time-gutter"></td><th scope="col" data-calendar-selected aria-label="Monday 14 December 2026">Mon 14</th><th scope="col" data-calendar-today aria-label="Tuesday 15 December 2026">Tue 15</th><th scope="col" aria-label="Wednesday 16 December 2026">Wed 16</th><th scope="col" aria-label="Thursday 17 December 2026">Thu 17</th><th scope="col" aria-label="Friday 18 December 2026">Fri 18</th></tr></thead><tbody><tr><th scope="row">09:00</th><td></td><td><span class="lp-native-event">Review</span><span class="lp-native-time-indicator" aria-label="Current time"></span></td><td></td><td></td><td></td></tr><tr><th scope="row">10:00</th><td><span class="lp-native-timeslot">10:00</span></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="lp-page lp-native-event-editor" data-page="eventEditor" hidden>
+        <header class="lp-native-toolbar" data-native-region="event-tab-toolbar"><span class="lp-native-primary" tabindex="0">Save and Close</span><span>Invite Attendees</span></header>
+        <dl class="lp-native-fields" data-native-region="event-grid"><div><dt>Title</dt><dd><input class="lp-event-control lp-event-title" value="Project review" readonly aria-label="Sample event title"></dd></div><div><dt>Location</dt><dd><input class="lp-event-control" value="Meeting room" readonly aria-label="Sample event location"></dd></div></dl>
+      </div>
+      <div class="lp-page" data-page="tasks" hidden>
+        <header class="lp-native-toolbar lp-tasks-sidebar" data-native-region="calSidebar"><span class="lp-native-primary" tabindex="0">＋ New Task</span><span>Current tasks</span></header>
+        <div>☐　Review sketches</div><div class="lp-picked">☐　Confirm booking</div><div>☐　Send notes</div><div>☑　Book studio</div>
+      </div>
+      <div class="lp-page" data-page="contacts" hidden>
+        <header class="lp-native-toolbar"><span class="lp-book-picked" tabindex="0">Personal Address Book</span><span class="lp-native-primary" tabindex="0">＋ New Contact</span></header>
+        <div>Alex Morgan</div><div class="lp-picked">Sam Rivera</div><div>Jordan Lee</div>
+      </div>
+    </div>
+      <div id="lpNotifications" class="lp-page" data-page="notifications" data-notification-style="custom" hidden>
+        <label class="lp-alert-preview-toggle" for="lpAlertPreview"><input id="lpAlertPreview" type="checkbox" checked><span>Show sample message preview</span></label>
+        <label class="lp-alert-preview-toggle" for="lpAlertMultiple"><input id="lpAlertMultiple" type="checkbox"><span>Show multiple messages</span></label>
+        <div class="lp-alert-sample lp-alert-sample-single">
+          <div class="lp-alert-header">
+            <svg class="lp-alert-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M4 7l6 5 6-5"/></svg>
+            <b>1 new message</b><span class="lp-alert-dot" aria-hidden="true">·</span><small class="lp-alert-account" dir="auto">team@example.com</small>
+          </div>
+          <span class="lp-alert-close" aria-hidden="true"></span>
+          <b class="lp-alert-sender">Alex Morgan</b>
+          <strong>Meeting time updated</strong>
+          <p>Does 10:30 tomorrow work for you?</p>
+          <div class="lp-alert-actions" aria-hidden="true"><span>Mark as Read</span><span>Delete</span></div>
+        </div>
+        <div class="lp-alert-sample lp-alert-sample-multiple">
+          <div class="lp-alert-header">
+            <svg class="lp-alert-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M4 7l6 5 6-5"/></svg>
+            <b>2 new messages</b><span class="lp-alert-dot" aria-hidden="true">·</span><small class="lp-alert-account" dir="auto">team@example.com</small>
+          </div>
+          <span class="lp-alert-close" aria-hidden="true"></span>
+          <div class="lp-alert-message">
+            <b class="lp-alert-sender">Alex Morgan</b>
+            <strong>Meeting time updated</strong>
+            <p>Does 10:30 tomorrow work for you?</p>
+          </div>
+          <div class="lp-alert-message">
+            <b class="lp-alert-sender">Sam Rivera</b>
+            <strong>Project notes</strong>
+            <p>The revised sketches are ready for review.</p>
+          </div>
+        </div>
+        <p class="lp-alert-host">Modernbird notification colours are not applied in Application default.</p>
+      </div>
+  </div>
+  <div id="lpCaption"></div>
+  <p class="note">Based on Betterbird’s window structure. Uses sample data, not native screenshots. Saving updates the selected mode.</p>
+  <p class="note lp-contrast">System contrast settings are active. Theme colours are hidden.</p>
+</div>
+<div class="lp-picker">
+<fieldset id="themeChoices"><legend id="themeLegend">Theme swatches</legend><p class="note theme-swatches-note">Select a colour swatch to try it in the Live preview.</p><div id="themeGrid"></div><button type="button" id="themeCustomize" class="secondary" hidden>Customize</button></fieldset>
+<fieldset id="themeBuild" hidden><legend>Build your own</legend><p class="note" id="themeBuildDefaultsNote">Start with defaults. Change only what you want.</p>
+<details class="build-group" data-preview-view="mail" open><summary>Folders &amp; navigation</summary><div class="theme-colour-controls"><label for="buildSidebarSelect">Sidebar base<small>Folders and navigation</small></label><div class="theme-colour-picker" id="buildSidebarSelectPicker"><select id="buildSidebarSelect"></select></div>
+<label for="buildFolderSelect">Folder selection<small>Selected folder background</small></label><div class="theme-colour-picker" id="buildFolderSelectPicker"><select id="buildFolderSelect"></select></div>
+<label for="buildSidebarTextSelect">Sidebar text<small>Folder and navigation text</small></label><div class="theme-colour-picker" id="buildSidebarTextSelectPicker"><select id="buildSidebarTextSelect"></select></div>
+<label for="buildFolderTextSelect">Selected folder text<small>Selected folder names, counts and monochrome icons</small></label><div class="theme-colour-picker" id="buildFolderTextSelectPicker"><select id="buildFolderTextSelect"></select></div>
+<label for="buildIconsSelect">Sidebar icons<small>Monochrome icons; selected icons follow text</small></label><div class="theme-colour-picker" id="buildIconsSelectPicker"><select id="buildIconsSelect"></select></div>
+<label for="buildSidebarDividerSelect">Sidebar divider<small>Sidebar separators only</small></label><div class="theme-colour-picker" id="buildSidebarDividerSelectPicker"><select id="buildSidebarDividerSelect"></select></div>
+<label for="buildSidebarFocusSelect">Sidebar keyboard focus<small>Keyboard focus only; not the selection marker</small></label><div class="theme-colour-picker" id="buildSidebarFocusSelectPicker"><select id="buildSidebarFocusSelect"></select></div></div></details>
+<details class="build-group" data-preview-view="mail"><summary>Message list &amp; avatars</summary><div class="theme-colour-controls"><label for="buildListSelect">Message list base<small>Centre column</small></label><div class="theme-colour-picker" id="buildListSelectPicker"><select id="buildListSelect"></select></div>
+<label for="buildUnreadSelect">Unread message background<small>Unread messages when not selected</small></label><div class="theme-colour-picker" id="buildUnreadSelectPicker"><select id="buildUnreadSelect"></select></div>
+<label for="buildHoverSelect">Hovered message background<small>Hovered messages when not selected</small></label><div class="theme-colour-picker" id="buildHoverSelectPicker"><select id="buildHoverSelect"></select></div>
+<label for="buildSelectionSelect">Message selection<small>Selected message background</small></label><div class="theme-colour-picker" id="buildSelectionSelectPicker"><select id="buildSelectionSelect"></select></div>
+<label for="buildTextSelect">Message list text<small>Text in the message list</small></label><div class="theme-colour-picker" id="buildTextSelectPicker"><select id="buildTextSelect"></select></div>
+<label for="buildSelectedTextSelect">Selected message text<small>One colour for primary and secondary selected text</small></label><div class="theme-colour-picker" id="buildSelectedTextSelectPicker"><select id="buildSelectedTextSelect"></select></div>
+<label for="buildAvatarSelect">Unselected message avatar<small>Background for unselected initials</small></label><div class="theme-colour-picker" id="buildAvatarSelectPicker"><select id="buildAvatarSelect"></select></div>
+<label for="buildAvatarSelectedSelect">Selected message avatar<small>Background for selected initials, whether read or unread</small></label><div class="theme-colour-picker" id="buildAvatarSelectedSelectPicker"><select id="buildAvatarSelectedSelect"></select></div></div></details>
+<details class="build-group" data-preview-view="reader"><summary>Reading pane</summary><div class="theme-colour-controls"><label for="buildReaderSelect">Reading pane<small>Reader preview</small></label><div class="theme-colour-picker" id="buildReaderSelectPicker"><select id="buildReaderSelect"></select></div>
+<label for="buildReaderTextSelect">Reader text<small>Text in the reading pane header; not message content</small></label><div class="theme-colour-picker" id="buildReaderTextSelectPicker"><select id="buildReaderTextSelect"></select></div></div></details>
+<details class="build-group" data-preview-view="calendar"><summary>Calendar &amp; Tasks</summary><div class="theme-colour-controls"><label for="buildCalendarSelect">Calendar selection<small>Selected calendar, date and view</small></label><div class="theme-colour-picker" id="buildCalendarSelectPicker"><select id="buildCalendarSelect"></select></div></div></details>
+<details class="build-group"><summary>Shared controls</summary><div class="theme-colour-controls"><label for="buildSecondaryTextSelect">Secondary text<small>Dates, excerpts and secondary reader text</small></label><div class="theme-colour-picker" id="buildSecondaryTextSelectPicker"><select id="buildSecondaryTextSelect"></select></div>
+<label for="buildDividerSelect">Dividers<small>Panel and row separators</small></label><div class="theme-colour-picker" id="buildDividerSelectPicker"><select id="buildDividerSelect"></select></div>
+<label for="buildFocusSelect">Keyboard focus<small>Keyboard-only indicator</small></label><div class="theme-colour-picker" id="buildFocusSelectPicker"><select id="buildFocusSelect"></select></div>
+<label for="buildActionSelect">Primary buttons<small>Main action background outside alerts</small></label><div class="theme-colour-picker" id="buildActionSelectPicker"><select id="buildActionSelect"></select></div>
+<label for="buildComposeActionSelect">Compose primary action<small>Optional; Default inherits the shared action or preset.</small></label><div class="theme-colour-picker" id="buildComposeActionSelectPicker"><select id="buildComposeActionSelect"></select></div>
+<label for="buildCalendarActionSelect">Calendar primary action<small>Optional; Default inherits the shared action or preset.</small></label><div class="theme-colour-picker" id="buildCalendarActionSelectPicker"><select id="buildCalendarActionSelect"></select></div>
+<label for="buildContactsActionSelect">Contacts primary action<small>Optional; Default inherits the shared action or preset.</small></label><div class="theme-colour-picker" id="buildContactsActionSelectPicker"><select id="buildContactsActionSelect"></select></div>
+<label for="buildActionTextSelect">Primary button text<small>Primary button label; not notification buttons</small></label><div class="theme-colour-picker" id="buildActionTextSelectPicker"><select id="buildActionTextSelect"></select></div>
+<label for="buildActionBorderSelect">Primary button border<small>Outline of primary buttons; not keyboard focus</small></label><div class="theme-colour-picker" id="buildActionBorderSelectPicker"><select id="buildActionBorderSelect"></select></div>
+<label for="buildFieldSelect">Input field background<small>Filled fields such as Quick Filter; not Compose headers or message content</small></label><div class="theme-colour-picker" id="buildFieldSelectPicker"><select id="buildFieldSelect"></select></div>
+<label for="buildControlBorderSelect">Control border<small>Form controls; not buttons or focus outlines</small></label><div class="theme-colour-picker" id="buildControlBorderSelectPicker"><select id="buildControlBorderSelect"></select></div></div></details>
+<details class="build-group" data-preview-view="notifications"><summary>Notifications</summary><div class="theme-colour-controls"><label for="buildNotificationBackgroundSelect">Notification background<small>Inside the alert card</small></label><div class="theme-colour-picker" id="buildNotificationBackgroundSelectPicker"><select id="buildNotificationBackgroundSelect"></select></div>
+<label for="buildNotificationAccentSelect">Notification accent<small>Top stripe and envelope icon</small></label><div class="theme-colour-picker" id="buildNotificationAccentSelectPicker"><select id="buildNotificationAccentSelect"></select></div>
+<label for="buildNotificationTextSelect">Notification text<small>Alert heading and message subject</small></label><div class="theme-colour-picker" id="buildNotificationTextSelectPicker"><select id="buildNotificationTextSelect"></select></div>
+<label for="buildNotificationSecondaryTextSelect">Notification secondary text<small>Sender, account and preview text</small></label><div class="theme-colour-picker" id="buildNotificationSecondaryTextSelectPicker"><select id="buildNotificationSecondaryTextSelect"></select></div>
+<label for="buildNotificationButtonBackgroundSelect">Notification button background<small>Action button fill</small></label><div class="theme-colour-picker" id="buildNotificationButtonBackgroundSelectPicker"><select id="buildNotificationButtonBackgroundSelect"></select></div>
+<label for="buildNotificationButtonTextSelect">Notification button text<small>Action button labels</small></label><div class="theme-colour-picker" id="buildNotificationButtonTextSelectPicker"><select id="buildNotificationButtonTextSelect"></select></div></div></details>
+<p class="note" id="themeBuildContrast" role="status" hidden></p></fieldset>
+<fieldset id="themeAccents" hidden><legend>Theme colours</legend>
+<div class="theme-colour-controls">
+  <label for="themeSelectionSelect">Selection colour</label><div class="theme-colour-picker" id="themeSelectionSelectPicker"><select id="themeSelectionSelect"></select></div>
+  <label for="themeAccentSelect">Accent colour</label><div class="theme-colour-picker" id="themeAccentSelectPicker"><select id="themeAccentSelect"></select></div>
+</div>
+<details class="theme-colour-advanced"><summary>Advanced colour overrides</summary>
+  <div class="theme-colour-controls">
+    <label for="themeFolderSelect">Folder selection</label><div class="theme-colour-picker" id="themeFolderSelectPicker"><select id="themeFolderSelect"></select></div>
+    <label for="themeCalendarSelect">Calendar selection</label><div class="theme-colour-picker" id="themeCalendarSelectPicker"><select id="themeCalendarSelect"></select></div>
+    <label for="themeFocusSelect">Keyboard focus</label><div class="theme-colour-picker" id="themeFocusSelectPicker"><select id="themeFocusSelect"></select></div>
+  </div>
+</details>
+<p class="note">The surface palette sets the backgrounds. Choose separate colours for selections and primary actions. Choices are saved independently for Light and Dark.</p>
+</fieldset>
+</div></div><div class="t-tools"><button type="button" id="themeReset" class="secondary">Restore defaults</button><button type="button" id="themeUndo" class="secondary">Discard changes</button><button type="submit" id="themeSave" disabled>Save theme</button></div>
+</fieldset>
+<p id="themeMessage" role="status" aria-live="polite">Loading themes…</p>
+</section></form><form id="appearance"><fieldset id="fields" disabled><input type="hidden" id="accent" value="indigo"><div class="general-layout"><section class="general-card" id="messageAppearanceCard"><h2>Message appearance</h2><label for="height">Card height <span class="value" id="heightValue">94 px</span></label><div class="range"><input id="heightSlider" aria-describedby="compatCards" type="range" min="70" max="105" step="1" value="94" aria-label="Card height"><input id="height" aria-describedby="compatCards" type="number" min="70" max="105" step="1" required aria-label="Card height in pixels"></div><p class="note">70-105 px · Default 94 px</p><p class="note compatibility-note" id="compatCards" role="status" hidden></p><label for="timeMode">Show message time</label><select id="timeMode"><option value="today">Today only (default)</option><option value="all">All messages</option><option value="none">Never</option></select><details class="settings-info"><summary>Date and time examples</summary><p class="note">Dates: Today, Yesterday, Dec 5, or Dec 5, 2025. Time is separated by a middle dot when enabled.</p></details><label for="readerActionsMode">Reading action bar</label><select id="readerActionsMode" aria-describedby="compatReader"><option value="iconText">Icons + text</option><option value="icon">Icons only</option></select><p class="note">Applies to the action bar above the open message in the reading pane.</p><p class="note compatibility-note" id="compatReader" role="status" hidden></p></section><section class="general-card" id="messageCardPreviewCard"><h2>Message card preview</h2><p class="note">Shows the selected theme and message-card settings using sample messages.</p><label for="previewMode">Card layout</label><select id="previewMode"><option value="three">3 Rows</option><option value="two">2 Rows</option></select><div id="sample" class="sample" data-mode="three"><div class="sample-card unread selected"><span class="avatar">E</span><div class="sample-content"><span class="date"><span class="sample-more">⋮</span><span class="sample-date-text">Today · 18:10</span></span><b>Example Sender<span class="sample-address"> &lt;sender@example.com&gt;</span></b><div class="sample-dynamic"><div class="sample-subject"><strong>Security notification</strong><span class="excerpt">A new device has been registered.</span></div><span class="preview-actions" aria-hidden="true"><span data-action="actionRead" title="Mark as Read / Unread"><svg viewBox="0 0 24 24"><path d="M4.5 6H19.5Q21 6 21 7.5V17Q21 18.5 19.5 18.5H4.5Q3 18.5 3 17V7.5Q3 6 4.5 6ZM4 8L10.8 13Q12 13.9 13.2 13L20 8"/></svg></span><span data-action="actionReply" title="Reply"><svg viewBox="0 0 24 24"><path d="M9.5 4.5L3.5 10.5L9.5 16.5M4 10.5H14Q20.5 10.5 20.5 18.5"/></svg></span><span data-action="actionReplyAll" title="Reply All"><svg viewBox="0 0 24 24"><path d="M7 5L1.5 10.5L7 16M12.5 4.5L6.5 10.5L12.5 16.5M7 10.5H15Q21 10.5 21 18.5"/></svg></span><span data-action="actionForward" title="Forward"><svg viewBox="0 0 24 24"><path d="M14.5 4.5L20.5 10.5L14.5 16.5M20 10.5H10Q3.5 10.5 3.5 18.5"/></svg></span><span data-action="actionArchive" title="Archive"><svg viewBox="0 0 24 24"><path d="M3.5 4.5H20.5V8.5H3.5ZM5.5 8.5V18.5Q5.5 20 7 20H17Q18.5 20 18.5 18.5V8.5M9.5 12H14.5"/></svg></span><span data-action="actionSpam" title="Spam"><svg viewBox="0 0 24 24"><path d="M11 4.5Q12 2.8 13 4.5L20.7 18Q21.5 19.5 19.7 19.5H4.3Q2.5 19.5 3.3 18ZM12 9V13M11.65 16.2H12.35"/></svg></span><span data-action="actionDelete" title="Delete"><svg viewBox="0 0 24 24"><path d="M4 6.5H20M9 6.5V4H15V6.5M6.5 6.5L7.2 18.5Q7.3 20 8.8 20H15.2Q16.7 20 16.8 18.5L17.5 6.5M10 10V16.5M14 10V16.5"/></svg></span><span class="preview-star"><svg viewBox="0 0 24 24"><path d="M12 2.7 L14.59 8.44 L20.84 9.13 L16.18 13.36 L17.47 19.52 L12 16.4 L6.53 19.52 L7.82 13.36 L3.16 9.13 L9.41 8.44Z"/></svg></span></span></div><span class="chip">me</span></div></div><div class="sample-card"><span class="avatar">W</span><div class="sample-content"><span class="date"><span class="sample-more">⋮</span><span class="sample-date-text">Yesterday</span></span><b>Work Team<span class="sample-address"> &lt;team@example.com&gt;</span></b><div class="sample-dynamic"><div class="sample-subject"><strong>Meeting confirmation</strong><span class="excerpt">Your meeting is confirmed.</span></div><span class="preview-actions" aria-hidden="true"><span data-action="actionRead" title="Mark as Read / Unread"><svg viewBox="0 0 24 24"><path d="M4.5 6H19.5Q21 6 21 7.5V17Q21 18.5 19.5 18.5H4.5Q3 18.5 3 17V7.5Q3 6 4.5 6ZM4 8L10.8 13Q12 13.9 13.2 13L20 8"/></svg></span><span data-action="actionReply" title="Reply"><svg viewBox="0 0 24 24"><path d="M9.5 4.5L3.5 10.5L9.5 16.5M4 10.5H14Q20.5 10.5 20.5 18.5"/></svg></span><span data-action="actionReplyAll" title="Reply All"><svg viewBox="0 0 24 24"><path d="M7 5L1.5 10.5L7 16M12.5 4.5L6.5 10.5L12.5 16.5M7 10.5H15Q21 10.5 21 18.5"/></svg></span><span data-action="actionForward" title="Forward"><svg viewBox="0 0 24 24"><path d="M14.5 4.5L20.5 10.5L14.5 16.5M20 10.5H10Q3.5 10.5 3.5 18.5"/></svg></span><span data-action="actionArchive" title="Archive"><svg viewBox="0 0 24 24"><path d="M3.5 4.5H20.5V8.5H3.5ZM5.5 8.5V18.5Q5.5 20 7 20H17Q18.5 20 18.5 18.5V8.5M9.5 12H14.5"/></svg></span><span data-action="actionSpam" title="Spam"><svg viewBox="0 0 24 24"><path d="M11 4.5Q12 2.8 13 4.5L20.7 18Q21.5 19.5 19.7 19.5H4.3Q2.5 19.5 3.3 18ZM12 9V13M11.65 16.2H12.35"/></svg></span><span data-action="actionDelete" title="Delete"><svg viewBox="0 0 24 24"><path d="M4 6.5H20M9 6.5V4H15V6.5M6.5 6.5L7.2 18.5Q7.3 20 8.8 20H15.2Q16.7 20 16.8 18.5L17.5 6.5M10 10V16.5M14 10V16.5"/></svg></span><span class="preview-star"><svg viewBox="0 0 24 24"><path d="M12 2.7 L14.59 8.44 L20.84 9.13 L16.18 13.36 L17.47 19.52 L12 16.4 L6.53 19.52 L7.82 13.36 L3.16 9.13 L9.41 8.44Z"/></svg></span></span></div><span class="chip">work</span></div></div></div></section><section class="general-card" id="avatarsLogosCard"><h2>Avatars &amp; logos</h2><label class="toggle"><span>Sender avatars <small>Show avatars in supported mail views.</small></span><input id="avatars" type="checkbox"></label><label class="toggle"><span>Use local contact photos <small>Prefer local address-book photos.</small></span><input id="localContactPhotos" type="checkbox"></label><label for="logoProvider">Online logo provider</label><select id="logoProvider"><option value="none">None - no online logo requests (default)</option><option value="ddg">DuckDuckGo</option><option value="google">Google</option><option value="google-ddg">Google → DuckDuckGo</option><option value="ddg-google">DuckDuckGo → Google</option></select>
+<div id="logoActiveSettings" class="settings-progressive" hidden>
+  <div id="logoConsentDisclosureSlot"></div>
+  <label class="toggle"><span>Search subdomains for logos</span><input id="logoSubdomainFallback" type="checkbox" aria-describedby="logoSubdomainNote"></label>
+  <label class="toggle"><span id="logoConsentAckText">I agree to share domain and connection information with the selected provider(s).</span><input id="logoConsentAck" type="checkbox" autocomplete="off" disabled aria-describedby="logoEssentialDisclosure logoConsentState logoConsentError"></label><p class="note compatibility-note logo-consent-error" id="logoConsentError" data-kind="error" hidden></p>
+  <div id="logoSubdomainConsent" class="settings-progressive" hidden>
+  <label class="toggle"><span id="logoSubdomainAckText">I also agree to share eligible exact subdomains, which may identify private organisations or customers.</span><input id="logoSubdomainAck" type="checkbox" autocomplete="off" disabled aria-describedby="logoSubdomainNote logoSubdomainError"></label><p class="note compatibility-note logo-consent-error" id="logoSubdomainError" data-kind="error" hidden></p>
+  </div>
+</div>
+<p class="note compatibility-note" id="logoConsentState" role="status" aria-live="polite"></p><div id="logoConsentAnnouncement" class="logo-consent-announcement" role="alert" aria-atomic="true"></div>
+<p id="logoPendingNotice" class="note compatibility-note settings-progressive" role="status" aria-live="polite" hidden></p>
+<p class="note policy-link"><a id="privacyLogoLink" href="#privacy-logos">How Online Logos work</a></p>
+</section>
+<section class="general-card" id="notificationCard"><h2>New mail alerts</h2><label for="notificationStyle">Alert appearance</label><select id="notificationStyle" aria-describedby="notificationStyleNote compatAlert"><option value="custom" selected>Modernbird (default)</option><option value="application">Application default</option></select><p id="notificationStyleNote" class="note">Modernbird uses your selected theme; system notifications and duration are unchanged.</p><p class="note compatibility-note" id="compatAlert" role="status" hidden></p>
+<div id="notificationPreviewControls" class="settings-progressive" hidden>
+<label class="toggle"><span>Show message preview in notifications</span><input id="notificationPreview" aria-describedby="notificationPreviewNote compatPreview" type="checkbox" checked></label><div id="notificationPreviewDisclosureSlot"></div>
+<div id="notificationImapControls" class="settings-progressive" hidden>
+<label class="toggle"><span>Fetch missing notification previews over IMAP</span><input id="notificationImapPreview" type="checkbox" aria-describedby="notificationImapNote" disabled></label><div id="notificationImapDisclosureSlot"></div>
+</div>
+</div>
+<p class="note compatibility-note" id="compatPreview" role="status" hidden></p>
+<p class="note policy-link"><a id="privacyNotificationLink" href="#privacy-notifications">How notification previews work</a></p></section>
+<section class="wide-card" id="senderLabelsCard"><h2>Sender &amp; account labels</h2><div class="settings-pair"><div><label class="toggle"><span>Sender name only <small>Hide the address when a display name is available; address-only senders remain visible.</small></span><input id="senderNameOnly" type="checkbox"></label></div><div><label for="accountLabelMode">Account label</label><select id="accountLabelMode" aria-describedby="compatAccount"><option value="short">Short address</option><option value="full">Full email address</option><option value="sender">Display name</option><option value="color">Colour only</option></select><p class="note">Unified folders only. Display name uses the default account identity (Your Name), falling back to the short address.</p></div></div><p class="note compatibility-note" id="compatAccount" role="status" hidden></p></section>
+<section class="wide-card"><h2>Excerpts &amp; conversations</h2><div class="settings-pair"><div>
+<label class="toggle"><span>Message excerpts <small>Existing preview metadata; optional MIME access</small></span><input id="previews" type="checkbox"></label>
+<div id="excerptMimeControls" class="settings-progressive" hidden>
+<label class="toggle"><span>Read missing excerpts using the mail API</span><input id="mimePreviews" type="checkbox" aria-describedby="mimePreviewNote"></label>
+<div id="mimeDisclosureSlot"></div>
+</div>
+<p class="note policy-link"><a id="privacyExcerptLink" href="#privacy-excerpts">How message excerpts work</a></p>
+</div><div><label class="toggle"><span>Include drafts in conversations <small>Include saved draft replies</small></span><input id="includeDrafts" aria-describedby="compatThread compatIndex" type="checkbox"></label><p class="note compatibility-note" id="compatThread" role="status" hidden></p><p class="note compatibility-note" id="compatIndex" role="status" hidden></p></div></div></section><section class="wide-card"><h2>Quick Actions</h2><p class="note">Choose the actions shown when hovering over or focusing a message card. Actions apply to the message whose control you activate.</p><div class="action-options"><label class="toggle"><span>Mark as Read / Unread</span><input id="actionRead" type="checkbox"></label><label class="toggle"><span>Reply</span><input id="actionReply" type="checkbox"></label><label class="toggle"><span>Reply All</span><input id="actionReplyAll" type="checkbox"></label><label class="toggle"><span>Forward</span><input id="actionForward" type="checkbox"></label><label class="toggle"><span>Archive</span><input id="actionArchive" type="checkbox"></label><label class="toggle"><span>Spam</span><input id="actionSpam" type="checkbox"></label><label class="toggle"><span>Delete</span><input id="actionDelete" type="checkbox"></label></div></section></div><div class="actions"><button id="reset" type="button" class="secondary">Restore appearance defaults</button><span id="status" role="status" aria-live="polite"></span><button id="save" type="submit" disabled>Save appearance settings</button></div></fieldset></form><section class="privacy" aria-labelledby="privacyTitle">
+<h2 id="privacyTitle">Privacy &amp; data access</h2>
+<p>Modernbird does not collect personal data for or send it to its developer. No telemetry, analytics, advertising or tracking. Processing is local except for optional, explicitly approved logo requests and normal mail-server operations.</p>
+<p><strong>Privileged access.</strong> Native styling, Quick Actions, notifications, conversation tools and local contact photos require the Experiment API, which gives broad access to the application and profile.</p>
+<details id="privacyDetails" class="settings-info privacy-details"><summary>Full privacy &amp; data access details (6 sections)</summary>
+<div class="privacy-grid">
+<article><h3>Message actions</h3><p>Modernbird does not automatically modify or send messages. Notification actions require user activation. Native mailbox operations may sync with your mail server. Notification Delete moves the verified message to its account’s Trash.</p></article>
+<article><h3>Contact photos</h3><p>Optional photos use already-loaded local address-book entries and bounded JPEG reads from the existing profile Photos directory. Remote contact-photo URLs are not loaded.</p></article>
+<article id="privacy-logos" tabindex="-1"><h3>Online company logos</h3>
+<p>Off by default. Avatars, a current versioned consent record and native authorisation are required. Saved provider choices are retained on upgrade; renew consent if authorisation is no longer valid.</p>
+<div id="logoPrivacyDisclosureSlot">
+<div id="logoEssentialDisclosure" class="consent-facts" tabindex="-1">
+<p class="note"><strong>Data shared.</strong> Eligible sender domains (or recipient domains in Sent/Drafts with one recipient or a shared domain), IP address and request times go to the selected provider(s): Google (<code>t0.gstatic.com</code>), DuckDuckGo (<code>icons.duckduckgo.com</code>). No full email address or message content is sent. Combined modes use the second provider only after a confirmed miss.</p>
+<p class="note"><strong>Privacy.</strong> Explicit consent and optional sensitive-data and provider-site permissions are required. Requests are separate from mail remote-content settings. Provider retention and usage rights are unconfirmed; logos do not prove identity.</p>
+<p id="logoSubdomainNote" class="note"><strong>Subdomains.</strong> Off by default. Separate consent allows exact eligible subdomains after a confirmed base-domain miss, or eligible shared-hosting project domains. These may identify private organisations or customers.</p>
+<p class="note"><strong>Control.</strong> Turn off logos or avatars to stop requests, cancel in-flight jobs and clear local results. Permissions can be removed at any time. Save removes unused permissions; failures are reported for retry.</p>
+</div></div>
+<p id="logoConsentLocation" class="note settings-progressive" hidden><a id="logoConsentReturn" href="#logoEssentialDisclosure">Review the current consent disclosure in Avatars &amp; logos</a>.</p>
+<p><strong>Lookup.</strong> A local photo takes priority; without an eligible local photo, try authorised logos or use initials if no usable logo is available. Network failures and rate limits do not count as confirmed misses. A fixed non-user domain may be requested on first use to detect generic icons.</p>
+<p><strong>Examples.</strong> <code>purchase@example.com</code> uses only <code>example.com</code>. <code>welcome@purchase.example.com</code> tries <code>example.com</code> first, then <code>purchase.example.com</code> only after a confirmed miss if subdomain search is enabled. A shared-hosting project such as <code>project.github.io</code> is searched only with that option.</p>
+</article>
+<article id="privacy-excerpts" tabindex="-1"><h3>Message excerpts</h3>
+<p>Existing preview metadata is shown beside the subject in 2 Rows and Table, below it in 3 Rows; without MIME access only that existing metadata is used.</p>
+<div id="mimePrivacyDisclosureSlot"><p id="mimePreviewNote" class="note" tabindex="-1"><strong>Optional MIME reads (experimental, off by default).</strong> Only by explicit opt-in, the mail app may download full messages from your mail server without marking them read and return decrypted text for local processing. No logo provider or developer receives message content.</p></div>
+<p id="mimeDisclosureLocation" class="note settings-progressive" hidden><a id="mimeDisclosureReturn" href="#mimePreviewNote">Review the MIME-read disclosure in Excerpts &amp; conversations</a>.</p>
+<p><strong>Data usage.</strong> Downloading 100 messages averaging 100 KB uses about 10 MB. Up to four visible-message MIME reads at once; reported sizes over 256 KiB are skipped. Conversation popups do not fetch bodies or excerpts.</p>
+<p><strong>Disk space.</strong> Modernbird has no separate disk cache. The mail app’s shared IMAP cache may retain downloaded data; offline sync and disk caching are separate.</p>
+<h4 id="privacy-notifications" tabindex="-1">Notification previews</h4>
+<p>Normal previews reuse text prepared by the app or already cached by Modernbird. Optional IMAP fetches use the native bounded preview command (up to 2 KiB of body plus headers in tested clients), not a full MIME read.</p>
+<div id="notificationPreviewPrivacySlot"><p id="notificationPreviewNote" class="note" tabindex="-1">Modernbird alerts only. Enable Message Preview Text in the mail app’s New Mail Alert settings. This setting alone does not request mail.</p></div>
+<p id="notificationPreviewLocation" class="note settings-progressive" hidden><a id="notificationPreviewReturn" href="#notificationPreviewNote">Review the preview setting in New mail alerts</a>.</p>
+<div id="notificationImapPrivacySlot"><p id="notificationImapNote" class="note" tabindex="-1">Off by default. For a supported single-message alert, may fetch a short preview over IMAP and store it in the local folder index. The message stays unread. Turning this off stops new requests; one in progress may finish.</p></div>
+<p id="notificationImapLocation" class="note settings-progressive" hidden><a id="notificationImapReturn" href="#notificationImapNote">Review the IMAP preview disclosure in New mail alerts</a>.</p>
+</article>
+<article><h3>Conversation matching</h3><p>May read the selected account’s or visible Unified account’s existing local Sent .msf summary (up to 4 MiB per file). Retains bounded header metadata in memory. Optional draft matching uses already-open local Drafts folders. No summary writes, forced database opening, message-body downloads or additional network requests for matching.</p></article>
+<article><h3>Privileged access</h3><p>Permissions support the local features described above. External logo requests require separate opt-in. Corresponding source is available with the GitHub release under MPL-2.0 for project-owned material. Provided as is, without warranty. Back up your profile before installing or upgrading.</p></article>
+</div></details></section></main><script src="options.js"></script></body></html>
