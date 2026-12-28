@@ -1,0 +1,98 @@
+name: Bug report
+description: Report unexpected behaviour or a problem with Modernbird
+labels: ["bug"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check existing issues before submitting a new report.
+
+        Remove personal information, email addresses and private message contents from screenshots and logs.
+
+        For security vulnerabilities, use private vulnerability reporting or contact dev (at) ylcn.uk.
+
+  - type: input
+    id: modernbird-version
+    attributes:
+      label: Modernbird version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: application
+    attributes:
+      label: Mail application
+      options:
+        - Thunderbird
+        - Betterbird
+    validations:
+      required: true
+
+  - type: input
+    id: application-version
+    attributes:
+      label: Application version
+      placeholder: "153.9.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: appearance
+    attributes:
+      label: Appearance
+      options:
+        - Light
+        - Dark
+        - Both
+        - Not applicable
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Describe the problem
+      placeholder: What is happening?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      placeholder: What should happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Screenshots or additional information
+      description: Attach screenshots or provide any relevant details.
+    validations:
+      required: false
