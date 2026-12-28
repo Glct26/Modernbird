@@ -16,6 +16,4 @@ The extension refers to native application interfaces and assets via Thunderbird
 
 The Modernbird bird/envelope SVG is a project-specific original design. Historical decorative action, conversation, settings and contact/calendar icon paths with unresolved authorship were replaced with newly authored local vector geometry for 0.1.94.37. The host's referenced chrome:// resources remain part of the host client, not bundled assets. The project does not grant rights in third-party artwork or trademarks or claim endorsement.
 
-Message Excerpts for Thunderbird (MPL-2.0) and Auto Profile Picture informed technical research into the documented mail APIs and caching concepts. The implementation is independent; project history records that source files and code from those add-ons were not copied. Relevant API documentation: https://webextension-api.thunderbird.net/en/esr-mv2/messages.html and https://webextension-api.thunderbird.net/en/esr-mv2/messengerUtilities.html. No code from those add-ons is redistributed as a dependency.
-
 Google and DuckDuckGo are optional external runtime services, not code dependencies. Their service terms, caching and logo rights remain separate from the project's software license. Favicon.im is not implemented in 1.0.0. The MPL does not authorise use of any remote service or third-party artwork.
