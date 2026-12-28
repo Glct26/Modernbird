@@ -2,6 +2,10 @@
 
 Modernbird is an independent, open-source add-on for Thunderbird and Betterbird. It started as a few CSS changes I made for my own use and gradually grew into a more complete set of appearance and workflow customisations.
 
+If you find Modernbird useful and would like to support its development, you can buy me a coffee.
+
+<a href="https://www.buymeacoffee.com/glct26"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="160"></a>
+
 **Current version:** 1.0.0
 
 [Download](../../releases/latest) · [Changelog](CHANGELOG.md) · [Privacy Policy](PRIVACY.md) · [Report an Issue](../../issues)
@@ -222,5 +226,3 @@ Modernbird's original project material is licensed under the Mozilla Public Lice
 - [Third-party notices](THIRD-PARTY-NOTICES.md)
 
 Modernbird is an independent project and is not affiliated with or endorsed by Mozilla, Thunderbird, Betterbird or the companies whose services or visual styles are referenced.
-
-If you find Modernbird useful, you can [buy me a coffee](https://buymeacoffee.com/glct26).
