@@ -26,7 +26,7 @@ browser.permissions?.onRemoved?.addListener(removed=>{
     })().catch(()=>{});
   }
 });
-const defaults = {height:94, accent:'indigo', timeMode:'today', readerActionsMode:'iconText', avatars:true,localContactPhotos:false,logoProvider:'none',logoSubdomainFallback:false, notificationStyle:'custom', notificationPreview:true, notificationImapPreview:false, senderNameOnly:false, shortNames:true, accountLabelMode:null, previews:false,mimePreviews:false,includeDrafts:false,actionRead:true,actionReply:true,actionReplyAll:true,actionForward:true,actionArchive:false,actionSpam:false,actionDelete:false};
+const defaults = {height:94, accent:'indigo', timeMode:'today', readerActionsMode:'iconText', readerSenderAddress:false, avatars:true,localContactPhotos:false,logoProvider:'none',logoSubdomainFallback:false, notificationStyle:'custom', notificationPreview:true, notificationImapPreview:false, senderNameOnly:false, shortNames:true, accountLabelMode:null, previews:false,mimePreviews:false,includeDrafts:false,actionRead:true,actionReply:true,actionReplyAll:true,actionForward:true,actionArchive:false,actionSpam:false,actionDelete:false};
 // Y26 frozen selection IDs. Keep the three isolated script contexts in sync.
 const y26SelectionIds = {
   "mail": [ "proton", "gmail", "outlook", "apple", "yahoo", "fastmail", "zoho", "tuta", "spark", "emclient", "infomaniak" ],
@@ -145,6 +145,7 @@ async function apply(themeOnly) {
     accent: s.accent === 'lavender' ? 'lavender' : 'indigo',
     timeMode: ['today','all','none'].includes(s.timeMode)?s.timeMode:'today',
     readerActionsMode: ['icon','iconText'].includes(s.readerActionsMode)?s.readerActionsMode:'iconText',
+    readerSenderAddress: s.readerSenderAddress === true,
     avatars: s.avatars === true, localContactPhotos: s.localContactPhotos === true, logoProvider: online?s.logoProvider:'none', logoSubdomainFallback:s.logoSubdomainFallback===true, notificationStyle:s.notificationStyle==='application'?'application':'custom', notificationPreview:s.notificationPreview!==false, notificationImapPreview:s.notificationImapPreview===true, senderNameOnly: s.senderNameOnly === true, shortNames: s.shortNames === true, accountLabelMode: ['short','full','sender','color'].includes(s.accountLabelMode)?s.accountLabelMode:s.shortNames===false?'full':'short', includeDrafts: s.includeDrafts === true, previews: s.previews === true, mimePreviews: s.mimePreviews === true, actionRead: s.actionRead === true, actionReply: s.actionReply === true, actionReplyAll: s.actionReplyAll === true, actionForward: s.actionForward === true, actionArchive: s.actionArchive === true, actionSpam: s.actionSpam === true, actionDelete: s.actionDelete === true
   });
 }

@@ -2303,6 +2303,7 @@ function applyMessageHeaderChrome(w,settings,entry){
     const doc=w.document, hdr=w.gMessage;
     const header=doc.getElementById('messageHeader');
     if(header)header.setAttribute('data-y26-reader-actions',settings.readerActionsMode);
+    assign(header,'data-y26-reader-sender-address',settings.readerSenderAddress?'show':'');
     const dateNode=messageHeaderDateNode(doc);
     if(dateNode&&hdr?.date){
       let locale;
@@ -3096,7 +3097,7 @@ function y26ObserveCompatibilityPrefs(prefs,notify) {
 class Controller {
   constructor(extension) { this.extension=extension; this.alertAppearance=new AlertAppearance(extension,typeof Services === 'undefined' ? null : Services.ww,typeof Services === 'undefined' ? null : Services.wm,hdr=>this.server?.peekReady(hdr)); this.docs=new Map(); this.panes=new Map(); this.timer=null; this.settings=null; this.refreshTimer=null; this.server=new MimeReader(extension,()=>this.scheduleRefresh()); this.logos=new OnlineLogos(()=>this.scheduleRefresh(),()=>{for(const root of [...this.panes.keys(),...this.docs.keys()])for(const img of root.querySelectorAll('.y26-contact-photo'))if(img.getAttribute('src')?.startsWith('data:image/png;'))img.remove();}); this.photos=new LocalContactPhotos(()=>this.scheduleRefresh(),()=>{for(const root of [...this.panes.keys(),...this.docs.keys()])for(const img of root.querySelectorAll('.y26-contact-photo'))if(img.getAttribute('src')?.startsWith('data:image/jpeg;'))img.remove();}); }
   configure(s) {
-    const next={logoProvider:s.avatars===true&&onlineLogoProviders(s.logoProvider).length>0?s.logoProvider:'none',logoSubdomainFallback:s.logoSubdomainFallback===true,notificationStyle:s.notificationStyle==='application'?'application':'custom',notificationPreview:s.notificationPreview!==false,notificationImapPreview:s.notificationImapPreview===true,localContactPhotos:s.avatars===true&&s.localContactPhotos===true,includeDrafts:s.includeDrafts===true,height:Math.min(105,Math.max(70,s.height)),accent:s.accent,timeMode:normalizeTimeMode(s.timeMode),readerActionsMode:['icon','iconText'].includes(s.readerActionsMode)?s.readerActionsMode:'iconText',avatars:s.avatars,senderNameOnly:s.senderNameOnly===true,shortNames:s.shortNames,accountLabelMode:accountLabelMode(s),previews:s.previews,mimePreviews:s.previews&&s.mimePreviews===true,actionRead:s.actionRead===true,actionReply:s.actionReply===true,actionReplyAll:s.actionReplyAll===true,actionForward:s.actionForward===true,actionArchive:s.actionArchive===true,actionSpam:s.actionSpam===true,actionDelete:s.actionDelete===true};
+    const next={logoProvider:s.avatars===true&&onlineLogoProviders(s.logoProvider).length>0?s.logoProvider:'none',logoSubdomainFallback:s.logoSubdomainFallback===true,notificationStyle:s.notificationStyle==='application'?'application':'custom',notificationPreview:s.notificationPreview!==false,notificationImapPreview:s.notificationImapPreview===true,localContactPhotos:s.avatars===true&&s.localContactPhotos===true,includeDrafts:s.includeDrafts===true,height:Math.min(105,Math.max(70,s.height)),accent:s.accent,timeMode:normalizeTimeMode(s.timeMode),readerActionsMode:['icon','iconText'].includes(s.readerActionsMode)?s.readerActionsMode:'iconText',readerSenderAddress:s.readerSenderAddress===true,avatars:s.avatars,senderNameOnly:s.senderNameOnly===true,shortNames:s.shortNames,accountLabelMode:accountLabelMode(s),previews:s.previews,mimePreviews:s.previews&&s.mimePreviews===true,actionRead:s.actionRead===true,actionReply:s.actionReply===true,actionReplyAll:s.actionReplyAll===true,actionForward:s.actionForward===true,actionArchive:s.actionArchive===true,actionSpam:s.actionSpam===true,actionDelete:s.actionDelete===true};
     this.themeSelections = y26Selections(s);
     const isolated = s.themeOnly === true && this.settings &&
       Object.keys(next).every(key => next[key] === this.settings[key]);
@@ -3651,6 +3652,7 @@ class Controller {
       step(()=>doc.documentElement.removeAttribute('data-y26-accent'));
       step(()=>doc.documentElement.removeAttribute('data-y26-reader-actions'));
       step(()=>doc.getElementById('messageHeader')?.removeAttribute('data-y26-reader-actions'));
+      step(()=>doc.getElementById('messageHeader')?.removeAttribute('data-y26-reader-sender-address'));
       step(()=>restoreReaderDate(doc,s));
       step(()=>s.u.removeSheetUsingURIString(s.uri,s.u.USER_SHEET));
       step(()=>s.calendarEditorToolbar?.removeAttribute('data-y26-calendar-editor'));

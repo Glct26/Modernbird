@@ -1,6 +1,6 @@
-const defaults={height:94,accent:'indigo',timeMode:'today',readerActionsMode:'iconText',avatars:true,localContactPhotos:false,logoProvider:'none',logoSubdomainFallback:false,notificationStyle:'custom',notificationPreview:true,notificationImapPreview:false,senderNameOnly:false,accountLabelMode:'short',previews:false,mimePreviews:false,includeDrafts:false,actionRead:true,actionReply:true,actionReplyAll:true,actionForward:true,actionArchive:false,actionSpam:false,actionDelete:false};
+const defaults={height:94,accent:'indigo',timeMode:'today',readerActionsMode:'iconText',readerSenderAddress:false,avatars:true,localContactPhotos:false,logoProvider:'none',logoSubdomainFallback:false,notificationStyle:'custom',notificationPreview:true,notificationImapPreview:false,senderNameOnly:false,accountLabelMode:'short',previews:false,mimePreviews:false,includeDrafts:false,actionRead:true,actionReply:true,actionReplyAll:true,actionForward:true,actionArchive:false,actionSpam:false,actionDelete:false};
 const el=id=>document.getElementById(id);
-const keys=['avatars','localContactPhotos','logoSubdomainFallback','senderNameOnly','previews','mimePreviews','includeDrafts','actionRead','actionReply','actionReplyAll','actionForward','actionArchive','actionSpam','actionDelete'];
+const keys=['avatars','localContactPhotos','logoSubdomainFallback','readerSenderAddress','senderNameOnly','previews','mimePreviews','includeDrafts','actionRead','actionReply','actionReplyAll','actionForward','actionArchive','actionSpam','actionDelete'];
 let saved=null, busy=false, timer=null, logoPermissionCleanupPending=false;
 let savedLogoConsent=null, logoGranted=null, logoGuard=null;
 let logoConsentValidationAttempted=false;

@@ -5656,7 +5656,14 @@
 #messagePane[data-y26-conversation] .y26-conversation-chip {flex:0 1 auto!important;max-inline-size:34%!important;font-size:11px!important;line-height:20px!important;min-block-size:20px!important;padding-inline:6px!important;}
 #messagePane[data-y26-conversation] .y26-conversation-chip[data-mode="color"] {flex:0 0 8px!important;padding:0!important;}
 
-#messageHeader .recipient-multi-line-address {
+#messageHeader:not([data-y26-reader-sender-address]) .recipient-multi-line-address {
+  display:none!important;
+}
+/* Opt-in: show the native name and address lines even when the native option is off. */
+#messageHeader[data-y26-reader-sender-address] #expandedfromBox .recipient-multi-line {
+  display:inline-flex!important;
+}
+#messageHeader[data-y26-reader-sender-address] #expandedfromBox .recipient-single-line {
   display:none!important;
 }
 #messageHeader :is(.recipient-multi-line-name,.header-recipient-name) {

@@ -1024,6 +1024,10 @@
                   "none"
                 ]
               },
+              "readerSenderAddress": {
+                "type": "boolean",
+                "optional": true
+              },
               "readerActionsMode": {
                 "type": "string",
                 "enum": [

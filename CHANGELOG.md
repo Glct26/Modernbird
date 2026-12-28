@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Thunderbird 162: the declared compatibility range is now 153.0 to 162.x.
+- New setting "Show sender address" (Settings → Message appearance) shows the sender's email address below the name in the reading pane header. Off by default, which keeps the previous display.
 
 ## 1.0.0 — First regular public GitHub release (27 December 2026)
 
