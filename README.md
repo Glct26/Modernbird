@@ -6,7 +6,7 @@ If you find Modernbird useful and would like to support its development, you can
 
 <a href="https://www.buymeacoffee.com/glct26"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="160"></a>
 
-**Current version:** 1.0.0
+**Current version:** 1.0.1
 
 [Download](../../releases/latest) · [Changelog](CHANGELOG.md) · [Privacy Policy](PRIVACY.md) · [Report an Issue](../../issues)
 
@@ -119,14 +119,14 @@ System notifications and alert duration remain under the application's control.
 ## Installation
 
 1. Open the [latest release](../../releases/latest).
-2. Download `Modernbird-1.0.0.xpi` from the Assets section.
+2. Download `Modernbird-1.0.1.xpi` from the Assets section.
 3. Open Thunderbird or Betterbird.
 4. Open **Add-ons and Themes**.
 5. Open the settings menu and select **Install Add-on From File**.
 6. Select the downloaded XPI file.
 7. Review the permission warning before confirming installation.
 
-Backing up your mail profile and verifying the published SHA-256 checksum before installation or upgrade is recommended.
+Existing users can install 1.0.1 over 1.0.0; the extension ID and saved preferences are retained. Backing up your mail profile and verifying the published SHA-256 checksum before installation or upgrade is recommended.
 
 Modernbird does not include a custom automatic update service. GitHub releases are installed manually.
 
@@ -156,10 +156,10 @@ Cards View is recommended for the complete message-card experience. Table View i
 
 | Application | Supported version range |
 | --- | --- |
-| Thunderbird | 153.x |
+| Thunderbird | 153.x–162.x |
 | Betterbird | 153.x |
 
-Testing has been carried out using isolated Windows and Linux profiles of both applications. Not every operating system, application build, accessibility configuration or combination of installed add-ons has been fully verified.
+Comprehensive isolated Windows native acceptance for 1.0.1 passed in Thunderbird 162.0, Thunderbird 153.9.0 ESR and Betterbird 153.9.0. Additional Windows native smoke tests passed in Thunderbird 154.0, 155.0.1, 156.0.1, 157.0.1, 158.0.1, 159.0, 160.0 and 161.0. Earlier 1.0.0 builds received isolated Linux verification; no new 1.0.1 Linux/macOS acceptance was performed. Not every operating system, application build, accessibility configuration or combination of installed add-ons has been fully verified.
 
 Some features depend on native application settings, supported views and available message metadata. Unsupported views retain native controls where applicable.
 
@@ -195,12 +195,12 @@ Read the full [Privacy Policy](PRIVACY.md) and [Security Policy](SECURITY.md) fo
 
 ## Source code and build
 
-The editable source code is available in the `source/` directory. The corresponding source package for each released XPI is available from the same GitHub release.
+The editable source code is available in the `source/` directory. The exact corresponding source for 1.0.1 is available at [tag v1.0.1](https://github.com/Glct26/Modernbird/tree/v1.0.1) and in the Public Source ZIP from the [official release](https://github.com/Glct26/Modernbird/releases/tag/v1.0.1).
 
 To build Modernbird locally, use Python 3.10 or later:
 
 ```sh
-python3 tools/build_xpi.py --output dist/Modernbird-1.0.0.xpi
+python3 tools/build_xpi.py --output dist/Modernbird-1.0.1.xpi
 ```
 
 No npm dependencies or external build tools are required.

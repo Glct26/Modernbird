@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 — Thunderbird 162 compatibility update
+
+- Extend declared Thunderbird compatibility to 153.x–162.x; minimum 153.0 and Betterbird 153.x support remain unchanged.
+- The only runtime changes are the manifest version and maximum Gecko compatibility version. No new features, permissions or data collection; existing settings, themes and privacy protections are preserved.
+- Comprehensive isolated Windows native acceptance passed in Thunderbird 153.9.0 ESR, Thunderbird 162.0 and Betterbird 153.9.0. Intermediate-version native smoke tests passed in Thunderbird 154.0, 155.0.1, 156.0.1, 157.0.1, 158.0.1, 159.0, 160.0 and 161.0.
+- The final release preserves every acceptance-tested runtime member byte-for-byte; the bundled licensing notice references the exact v1.0.1 source. The final package passed focused isolated Windows installation, activation and restart in all three comprehensive clients. New Linux/macOS acceptance and separate interactive owner visual acceptance were not performed.
+
 ## 1.0.0 — First regular public GitHub release (27 December 2026)
 
 - Spam-folder privacy: native Junk-flagged folders use text initials only, including messages classified by the server without a native junk score. No Modernbird company-logo/cache or local-photo lookup, message-list excerpt or MIME preview read is initiated for these messages. The existing native red button is consistently displayed in supported Cards View for native Junk folders and a verified primary click invokes the native Not Spam command, without changing native classification or movement. Local-folder movement remains subject to native behavior; no forced move is implemented.

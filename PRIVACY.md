@@ -1,6 +1,6 @@
 # Privacy policy
 
-**Policy for version 1.0.0 (regular public GitHub release).**
+**Policy for versions 1.0.0 and 1.0.1 (regular public GitHub releases).**
 
 **Effective date:** 27 December 2026.
 
@@ -39,4 +39,4 @@ Custom notifications display locally available message information according to 
 
 Disable Online Logos, subdomain lookup, local contact photos or MIME reads independently in settings. Removing an optional origin via the client prevents use of that configuration; disabling/uninstalling the add-on ends its processing. Local settings and native caches are governed by the client's storage and removal behavior. The maintainer does not receive the mail data described above and cannot erase provider logs on a user's behalf. For provider data rights, use the applicable provider's privacy channels. For general non-sensitive questions about the extension, use the official GitHub repository's Issues section. Do not post personal data, addresses, credentials or mailbox content there. For private privacy questions or requests, email [dev@ylcn.uk](mailto:dev@ylcn.uk). If you contact the project, the maintainer receives the information you voluntarily provide to respond to your request; this is separate from extension operation. Share only information necessary for the request, and do not send credentials, real mailbox content or production profiles.
 
-This policy applies to the GitHub distribution of Modernbird 1.0.0.
+This policy applies to the GitHub distribution of Modernbird 1.0.0 and 1.0.1. Version 1.0.1 changes only declared compatibility and the manifest version; data handling and consent requirements are unchanged.
