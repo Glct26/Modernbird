@@ -2,13 +2,13 @@
 
 Modernbird is an independent appearance and workflow add-on for Thunderbird and Betterbird. It offers coordinated Light and Dark themes, Ready-made and Custom palettes, message-list and reader improvements, Calendar, Tasks, Address Book and Compose styling, local avatars, optional online domain icons, optional message excerpts, conversation summaries and user-initiated quick actions.
 
-**Version:** 1.0.0 — first regular public GitHub release, based on verified 0.1.94.37.
+**Version:** 1.0.1 — compatibility maintenance release.
 
-**Release date:** 27 December 2026 · **GitHub tag:** v1.0.0. Future releases use MAJOR.MINOR.PATCH.
+**GitHub release tag:** v1.0.1. Releases use MAJOR.MINOR.PATCH.
 
 ## Compatibility and limitations
 
-The manifest targets Gecko 153.0 through 153.*. The 0.1.94.36 functionality has isolated Windows acceptance in Betterbird 153.9.0 and Thunderbird 153.9.0 ESR; previous Linux isolated testing covers unchanged functionality. The 0.1.94.37 decorative icon replacements have targeted static, mock and browser rendering verification, plus isolated Linux native installation and Quick Actions/settings icon smoke tests in both clients. The 1.0.0 Settings consent validation, accessibility markup and Light/Dark/forced-colours presentation have targeted browser verification using synthetic settings and permission fixtures. The preceding verified 1.0.0 build was also installed over 0.1.94.37 in isolated offline Linux Betterbird and Thunderbird 153.9.0 profiles; existing settings and grants were preserved, and the changed Settings validation and Light/Dark surfaces passed targeted native checks. The preceding 1.0.0 consent-presentation refinement was tested with the exact XPI in isolated offline Linux Betterbird and Thunderbird 153.9.0 profiles, including same-version replacement, Light/Dark saved indicators, missing-consent blocking, native revocation/regrant and collapsed/expanded privacy. Browser fixtures also verified fresh explicit acknowledgement, permission denial and rollback, keyboard interactions, narrow widths and forced colours. Native permission state was seeded only in disposable offline test profiles; the earlier real permission-grant evidence remains applicable to the unchanged permission operations. The preceding progressive Settings layout was verified with paired screenshots and measured geometry at identical browser viewports/zoom, including Light/Dark, narrow widths, keyboard and forced colours. That build passed isolated offline same-version replacement and Light/Dark progressive disclosure, notification grid sizing, consent, revocation/regrant and privacy checks in both native Linux clients. The preceding Settings information-hierarchy refinement passed targeted browser UI/consent checks and directly inspected paired OFF, awaiting approval, granted and expanded-help screenshots. Direct links to existing privacy articles replace the duplicated help. The final targeted alignment/notice refinement uses equal natural desktop row heights only for Message appearance and preview, and for Avatars & logos and New mail alerts when Online Logos is displayed off. Active or awaiting consent cards and narrow layouts remain independently sized. Fresh Windows acceptance, native forced colours, screen-reader speech and full icon-surface testing were not run. Not every 153.x version, OS, accessibility configuration or combination of extensions has been tested. Production keyboard activation of custom-notification Delete and system sleep/wake have not been established; these are untested scenarios, not confirmed defects. Cards View is recommended; Table View is supported. Native application commands and data remain under the client's control.
+The manifest declares Thunderbird 153.0 through 162.* compatibility; Betterbird 153.x remains supported. Version 1.0.1 changes only the manifest version and maximum Gecko compatibility version. Comprehensive isolated Windows native acceptance passed in Thunderbird 153.9.0 ESR, Thunderbird 162.0 and Betterbird 153.9.0. Intermediate-version native smoke tests passed in Thunderbird 154.0, 155.0.1, 156.0.1, 157.0.1, 158.0.1, 159.0, 160.0 and 161.0. Acceptance covered themes and customisation, native message actions, settings persistence, consent and revocation, synthetic IMAP operations and offline handling. Earlier Linux verification supports unchanged 1.0.0 functionality; no new Linux or macOS 1.0.1 acceptance was performed. Native OS forced colours, screen-reader speech, production keyboard activation of custom-notification Delete and sleep/wake have not been established. Separate interactive owner visual acceptance was not performed. Not every patch release, OS, accessibility configuration or combination of extensions has been tested. Cards View is recommended; Table View is supported. Native commands and data remain under the client's control.
 
 
 Conversation count buttons follow the active theme. In supported native Cards View conversation roots, a separate compact expand/collapse button beside the date uses the native thread operations. The existing count/list popup and click-to-open-latest behavior remain available. Keyboard Enter/Space and independent thread expansion/collapse passed targeted isolated Linux testing in both clients. Unsupported views and forced-colours mode retain native controls; forced-colours CSS/guard tests passed in synthetic fixtures, not in native OS high-contrast mode.
@@ -19,7 +19,7 @@ Messages in a native Junk-flagged folder, including server-classified messages w
 
 ## Install
 
-1. Obtain the approved XPI and SHA256SUMS.txt from the same official GitHub release, tag v1.0.0.
+1. Obtain the approved XPI and SHA256SUMS.txt from the same official GitHub release, tag v1.0.1.
 2. Verify its SHA-256, open the client’s Add-ons Manager, select Install Add-on From File, and choose the XPI.
 3. Read the permission warning. Modernbird uses a privileged Experiment API, not a sandboxed theme. It can have broad access to the mail client and profile. Back up the profile before upgrading and install only a trusted, verified build.
 
@@ -31,17 +31,17 @@ Read [PRIVACY.md](PRIVACY.md). Modernbird does not collect personal data for or 
 
 ## Source and reproducible build
 
-Obtain the exact preferred editable source from the official GitHub release tag **v1.0.0**, either through the tag Source code (zip/tar.gz) or the identical 23-file **Modernbird-1.0.0-Public-Source.zip**. The release assets are the XPI, public source ZIP and SHA256SUMS.txt, with the release notes. Source and binary must be made available together.
+Obtain the exact preferred editable source from the official GitHub release tag **v1.0.1**, either through the tag Source code (zip/tar.gz) or the identical 23-file **Modernbird-1.0.1-Public-Source.zip**. The release assets are the XPI, public source ZIP and SHA256SUMS.txt, with the release notes. Source and binary must be made available together.
 
 From the extracted source/tag tree, using Python 3.10+:
 
-    python3 tools/build_xpi.py --output dist/Modernbird-1.0.0.xpi
+    python3 tools/build_xpi.py --output dist/Modernbird-1.0.1.xpi
 
 On Windows PowerShell:
 
-    Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\Modernbird-1.0.0.xpi
+    Get-FileHash -Algorithm SHA256 -LiteralPath .\dist\Modernbird-1.0.1.xpi
 
-The deterministic builder packages an exact list of 13 runtime files plus the unmodified licence, licensing scope and attribution notice. No npm dependencies or third-party executables are required for the build. The previous 0.1.94.37 XPI has different bytes and is not a substitute for the 1.0.0 public release. ZIP compression implementation/version can affect the full archive hash; verify distributed XPI against its published checksum and source member bytes against the tagged source independently.
+The deterministic builder packages an exact list of 13 runtime files plus the unmodified licence, licensing scope and attribution notice. No npm dependencies or third-party executables are required for the build. The published 1.0.0 XPI is not a substitute for the 1.0.1 release. The 1.0.1 release XPI preserves all 13 runtime members of the acceptance-tested archive byte-for-byte; only the bundled LICENSING.md corresponding-source reference was corrected before publication. All 16 packaged members match this source snapshot. The exact corresponding source is the [v1.0.1 tag](https://github.com/Glct26/Modernbird/tree/v1.0.1) and the 1.0.1 source ZIP supplied alongside the XPI at the [official release](https://github.com/Glct26/Modernbird/releases/tag/v1.0.1). ZIP compression implementation/version can affect the full archive hash; verify distributed XPI against its published checksum and source member bytes against the tagged source independently.
 
 ## Contact
 

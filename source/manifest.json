@@ -1,14 +1,14 @@
 {
   "manifest_version": 2,
   "name": "Modernbird",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "icons": { "48": "modernbird.svg", "96": "modernbird.svg" },
   "description": "Experimental mail appearance, optional native MIME excerpts, local photos and opt-in online domain icons.",
   "browser_specific_settings": {
     "gecko": {
       "id": "modern-mail@y26.local",
       "strict_min_version": "153.0",
-      "strict_max_version": "153.*"
+      "strict_max_version": "162.*"
     }
   },
   "permissions": [
