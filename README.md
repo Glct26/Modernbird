@@ -222,3 +222,5 @@ Modernbird's original project material is licensed under the Mozilla Public Lice
 - [Third-party notices](THIRD-PARTY-NOTICES.md)
 
 Modernbird is an independent project and is not affiliated with or endorsed by Mozilla, Thunderbird, Betterbird or the companies whose services or visual styles are referenced.
+
+If you find Modernbird useful, you can [buy me a coffee](https://buymeacoffee.com/glct26).
