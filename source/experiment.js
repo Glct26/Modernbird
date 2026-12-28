@@ -14,15 +14,21 @@ function assign(el, key, val) {
   if (val && el.getAttribute(key) !== val) el.setAttribute(key, val);
   else if (!val && el.hasAttribute(key)) el.removeAttribute(key);
 }
+const MAX_INITIALS_INPUT=512;
 function initials(s) {
-  const clean = s.replace(/<[^>]*>/g, '').trim().replace(/^"|"$/g, '');
+  // Sender text is untrusted: bound it and keep the tag match linear.
+  const clean = String(s||'').trimStart().slice(0,MAX_INITIALS_INPUT).replace(/<[^<>]*>/g, '').trim().replace(/^"|"$/g, '');
   const words = (clean.split('@')[0].match(/[\p{L}\p{N}]+/gu) || []);
   return words.slice(0,2).map(x=>Array.from(x)[0]).join('').toLocaleUpperCase().slice(0,4) || '?';
 }
 function senderName(s) {
   // Only shorten the unambiguous native "Name <address>" form. Keep address-only senders.
-  const m=String(s||'').match(/^([^<>]+?)\s*<[^<>\s]+@[^<>\s]+>\s*$/u);
-  return m ? m[1].trim() : '';
+  // Index-based rather than one regex, so long untrusted input stays linear.
+  const text=String(s||'').trimEnd(),open=text.indexOf('<');
+  if(open<1||!text.endsWith('>'))return '';
+  const name=text.slice(0,open),address=text.slice(open+1,-1),at=address.indexOf('@',1);
+  if(name.includes('>')||/[<>\s]/.test(address)||at<1||at===address.length-1)return '';
+  return name.trim();
 }
 function accountLabelMode(s) {return ['short','full','sender','color'].includes(s.accountLabelMode)?s.accountLabelMode:s.shortNames===false?'full':'short';}
 function shorten(s) { return /^[^\s@]+@[^\s@]+$/.test(s) ? s.split('@')[0] : s; }
