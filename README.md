@@ -156,7 +156,7 @@ Cards View is recommended for the complete message-card experience. Table View i
 
 | Application | Supported version range |
 | --- | --- |
-| Thunderbird | 153.x |
+| Thunderbird | 153.x–162.x |
 | Betterbird | 153.x |
 
 Testing has been carried out using isolated Windows and Linux profiles of both applications. Not every operating system, application build, accessibility configuration or combination of installed add-ons has been fully verified.

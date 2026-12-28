@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Thunderbird 162: the declared compatibility range is now 153.0 to 162.x.
+
 ## 1.0.0 — First regular public GitHub release (27 December 2026)
 
 - Spam-folder privacy: native Junk-flagged folders use text initials only, including messages classified by the server without a native junk score. No Modernbird company-logo/cache or local-photo lookup, message-list excerpt or MIME preview read is initiated for these messages. The existing native red button is consistently displayed in supported Cards View for native Junk folders and a verified primary click invokes the native Not Spam command, without changing native classification or movement. Local-folder movement remains subject to native behavior; no forced move is implemented.
