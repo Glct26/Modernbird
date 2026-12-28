@@ -14,6 +14,6 @@
 
 The extension refers to native application interfaces and assets via Thunderbird/Betterbird chrome resources; the host client binaries are not bundled. No external JavaScript library, dependency tree, provider-logo collection or executable from another project is bundled in the verified runtime. The listed PSL material is the identified bundled third-party data; third-party trademark and service rights remain separate.
 
-The Modernbird bird/envelope SVG is a project-specific original design. Historical decorative action, conversation, settings and contact/calendar icon paths with unresolved authorship were replaced with newly authored local vector geometry for 0.1.94.37. The host's referenced chrome:// resources remain part of the host client, not bundled assets. The project does not grant rights in third-party artwork or trademarks or claim endorsement.
+The Modernbird bird/envelope SVG and bundled decorative icon geometry are project-specific designs. Referenced native chrome:// resources remain part of the host client and are not redistributed with Modernbird. The project does not grant rights in third-party artwork or trademarks or claim endorsement.
 
-Google and DuckDuckGo are optional external runtime services, not code dependencies. Their service terms, caching and logo rights remain separate from the project's software license. Favicon.im is not implemented in 1.0.0. The MPL does not authorise use of any remote service or third-party artwork.
+Google and DuckDuckGo are optional external runtime services, not code dependencies. Their service terms, caching and logo rights remain separate from the project's software license. The MPL does not authorise use of any remote service or third-party artwork.
