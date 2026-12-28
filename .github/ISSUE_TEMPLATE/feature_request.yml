@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest a feature or improvement for Modernbird
+labels: ["enhancement"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check existing issues before submitting a suggestion.
+
+        Remove personal information, email addresses and private message contents from any screenshots or examples.
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Feature or improvement
+      description: What would you like to change or add?
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why would this be useful?
+      description: Explain how this would improve your experience or workflow.
+    validations:
+      required: true
+
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: Suggested behaviour
+      description: Describe how you would like the feature to work.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Screenshots or additional information
+      description: Attach screenshots, examples or mockups if relevant.
+    validations:
+      required: false
